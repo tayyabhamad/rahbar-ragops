@@ -14,13 +14,14 @@ from __future__ import annotations
 
 import logging
 import time
+from typing import Any
 
 import httpx
 
 from ...config import Settings
 from ...embedding import retry_wait
-from ...schemas import Answer, Passage
-from .common import Completion, generate_checked
+from ...schemas import Passage
+from .common import Completion, Generation, generate_checked
 
 log = logging.getLogger("rahbar.llm.hosted")
 
@@ -41,6 +42,7 @@ class HostedProvider:
             "model": self.settings.llm_model,
             "messages": messages,
             "temperature": self.settings.temperature,
+            "seed": self.settings.llm_seed,
             "response_format": {"type": "json_object"},
         }
         headers = {"Authorization": f"Bearer {self.settings.llm_api_key}"}
@@ -68,5 +70,9 @@ class HostedProvider:
         )
 
     def generate(self, question: str, passages: list[Passage],
-                 older_version_requested: bool = False) -> Answer:
+                 older_version_requested: bool = False) -> Generation:
         return generate_checked(self, question, passages, older_version_requested)
+
+    def params(self) -> dict[str, Any]:
+        return {"model": self.settings.llm_model, "temperature": self.settings.temperature,
+                "seed": self.settings.llm_seed}

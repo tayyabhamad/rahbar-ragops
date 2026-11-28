@@ -25,6 +25,7 @@ from .retrieval import get_retriever
 from .routes import ask, health, metrics
 from .services.cache import SemanticCache
 from .services.readiness import check_readiness
+from .services.trace import TraceWriter
 
 log = logging.getLogger("rahbar.api")
 
@@ -39,13 +40,17 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.cache = SemanticCache(settings) if settings.cache_enabled else None
     app.state.expected_dimension = Embedder(settings).dimension
     app.state.last_generation = None
+    app.state.tracer = TraceWriter(settings.traces_dir, settings.pod_name)
     # This process only reads the index. The indexer Job writes it.
     log.info(
         "api started",
         extra={"retriever": settings.retriever, "llm_provider": settings.llm_provider,
                "embed_model": settings.embed_model, "embed_provider": settings.embed_provider,
                "top_k": settings.top_k, "relevance_floor": settings.relevance_floor,
-               "cache": "redis" if app.state.cache else "disabled"},
+               "cache": "redis" if app.state.cache else "disabled",
+               "release": settings.release, "collection": settings.collection,
+               "embed_version": settings.embed_version,
+               "traces_dir": settings.traces_dir or "stdout only"},
     )
 
     # Section 4.4: compare the collection's embedding model with ours once at startup and

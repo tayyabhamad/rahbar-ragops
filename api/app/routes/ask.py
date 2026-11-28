@@ -14,6 +14,9 @@ router = APIRouter(prefix="/api")
 def ask(body: AskRequest, request: Request, response: Response) -> AskResponse:
     state = request.app.state
     result = answer_question(body.question, state.retriever, state.provider, state.settings,
-                             cache=getattr(state, "cache", None))
+                             cache=getattr(state, "cache", None),
+                             tracer=getattr(state, "tracer", None),
+                             no_cache=body.no_cache, return_context=body.return_context)
     response.headers["X-Cache"] = "HIT" if result.cached else "MISS"
+    response.headers["X-Trace-ID"] = result.trace_id
     return result

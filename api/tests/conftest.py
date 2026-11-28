@@ -7,6 +7,7 @@ from typing import Any
 import pytest
 
 from app.config import Settings
+from app.providers.llm.common import Generation
 from app.retrieval.base import RetrievalResult
 from app.schemas import Answer, Citation, Passage
 
@@ -72,14 +73,20 @@ class ScriptedProvider:
         self.answers = list(answers)
         self.calls: list[dict[str, Any]] = []
 
+    def params(self) -> dict[str, Any]:
+        return {"model": "scripted", "temperature": 0.0, "seed": 42}
+
     def generate(self, question: str, passages: list[Passage],
-                 older_version_requested: bool = False) -> Answer:
+                 older_version_requested: bool = False) -> Generation:
+        from app.providers.llm.prompt import build_messages
+
         self.calls.append({"question": question, "passages": passages,
                            "older": older_version_requested})
         item = self.answers.pop(0)
         if isinstance(item, Exception):
             raise item
-        return item
+        return Generation(answer=item,
+                          messages=build_messages(question, passages, older_version_requested))
 
 
 class FakeRedis:

@@ -52,7 +52,7 @@ def _openai(content: str) -> dict[str, Any]:
 
 def test_ollama_enforces_schema_and_parses(monkeypatch: pytest.MonkeyPatch) -> None:
     bodies = _mock_client(monkeypatch, [_ollama(VALID)])
-    answer = OllamaProvider(settings_with(temperature=0.1)).generate("attendance?", [P])
+    answer = OllamaProvider(settings_with(temperature=0.1)).generate("attendance?", [P]).answer
     assert answer.answer == "At least 80%."
     assert bodies[0]["format"]["properties"]["confidence"]["enum"] == ["high", "medium", "low"]
     assert bodies[0]["options"]["temperature"] == 0.1
@@ -62,8 +62,10 @@ def test_ollama_enforces_schema_and_parses(monkeypatch: pytest.MonkeyPatch) -> N
 
 def test_retry_once_then_succeed(monkeypatch: pytest.MonkeyPatch) -> None:
     bodies = _mock_client(monkeypatch, [_ollama("Attendance is 80 percent."), _ollama(VALID)])
-    answer = OllamaProvider(settings_with()).generate("attendance?", [P])
-    assert answer.answered_from_context is True
+    generation = OllamaProvider(settings_with()).generate("attendance?", [P])
+    assert generation.answer.answered_from_context is True
+    assert generation.attempts == 2 and generation.retry_error
+    assert generation.messages == bodies[1]["messages"]      # the prompt that produced it
     assert len(bodies) == 2
     assert "rejected" in bodies[1]["messages"][1]["content"]
 
@@ -84,9 +86,10 @@ def test_hosted_uses_json_mode_and_bearer_key(monkeypatch: pytest.MonkeyPatch) -
     bodies = _mock_client(monkeypatch, [_openai(VALID)])
     provider = HostedProvider(settings_with(hosted_base_url="https://api.example/v1",
                                             llm_api_key="k", llm_model="llama-3.1-8b"))
-    answer = provider.generate("attendance?", [P])
+    answer = provider.generate("attendance?", [P]).answer
     assert answer.citations[0].section == P.section
     assert bodies[0]["response_format"] == {"type": "json_object"}
+    assert bodies[0]["seed"] == 42
     assert bodies[0]["model"] == "llama-3.1-8b"
 
 

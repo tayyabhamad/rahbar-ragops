@@ -10,9 +10,11 @@ from __future__ import annotations
 
 import httpx
 
+from typing import Any
+
 from ...config import Settings
-from ...schemas import Answer, Passage
-from .common import Completion, generate_checked
+from ...schemas import Passage
+from .common import Completion, Generation, generate_checked
 from .prompt import answer_schema
 
 
@@ -29,7 +31,8 @@ class OllamaProvider:
             "messages": messages,
             "format": answer_schema(),
             "stream": False,
-            "options": {"temperature": self.settings.temperature, "num_ctx": 8192},
+            "options": {"temperature": self.settings.temperature, "num_ctx": 8192,
+                        "seed": self.settings.llm_seed},
         }
         with httpx.Client(timeout=self.settings.llm_timeout_seconds) as client:
             response = client.post(f"{self.url}/api/chat", json=body)
@@ -42,5 +45,9 @@ class OllamaProvider:
         )
 
     def generate(self, question: str, passages: list[Passage],
-                 older_version_requested: bool = False) -> Answer:
+                 older_version_requested: bool = False) -> Generation:
         return generate_checked(self, question, passages, older_version_requested)
+
+    def params(self) -> dict[str, Any]:
+        return {"model": self.settings.llm_model, "temperature": self.settings.temperature,
+                "seed": self.settings.llm_seed, "num_ctx": 8192}

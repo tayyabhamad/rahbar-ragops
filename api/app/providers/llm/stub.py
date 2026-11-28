@@ -6,14 +6,26 @@ real model. It is deterministic: the same input always gives the same output.
 
 from __future__ import annotations
 
+from typing import Any
+
 from ...schemas import Answer, Citation, Passage
+from .common import Generation
+from .prompt import build_messages
 
 
 class StubProvider:
     name = "stub"
 
+    def params(self) -> dict[str, Any]:
+        return {"model": "stub"}
+
     def generate(self, question: str, passages: list[Passage],
-                 older_version_requested: bool = False) -> Answer:
+                 older_version_requested: bool = False) -> Generation:
+        messages = build_messages(question, passages, older_version_requested)
+        return Generation(answer=self._answer(passages), messages=messages)
+
+    @staticmethod
+    def _answer(passages: list[Passage]) -> Answer:
         if not passages:
             return Answer(
                 reasoning="stub: nothing was retrieved",

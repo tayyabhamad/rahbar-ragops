@@ -37,6 +37,20 @@ class Completion:
     tokens_out: int = 0
 
 
+@dataclass
+class Generation:
+    """A validated Answer plus what produced it: the exact messages of the attempt that
+    succeeded (the trace stores them and their hash), the attempt count and the retry's
+    error text (so the trace tool can rebuild a second-attempt prompt), and token counts."""
+
+    answer: Answer
+    messages: list[dict[str, str]]
+    attempts: int = 1
+    tokens_in: int = 0
+    tokens_out: int = 0
+    retry_error: str | None = None
+
+
 class Completer(Protocol):
     name: str
 
@@ -45,9 +59,10 @@ class Completer(Protocol):
 
 
 def generate_checked(completer: Completer, question: str, passages: list[Passage],
-                     older_version_requested: bool = False) -> Answer:
+                     older_version_requested: bool = False) -> Generation:
     messages = build_messages(question, passages, older_version_requested)
     last_error = ""
+    tokens_in = tokens_out = 0
     for attempt in (1, 2):
         try:
             completion = completer.complete(messages, retry=attempt == 2)
@@ -59,8 +74,12 @@ def generate_checked(completer: Completer, question: str, passages: list[Passage
         metrics.TOKENS_OUT.inc(completion.tokens_out)
         metrics.TOKENS_PER_REQUEST.labels(direction="in").observe(completion.tokens_in)
         metrics.TOKENS_PER_REQUEST.labels(direction="out").observe(completion.tokens_out)
+        tokens_in += completion.tokens_in
+        tokens_out += completion.tokens_out
         try:
-            return parse_answer(completion.text)
+            return Generation(answer=parse_answer(completion.text), messages=messages,
+                              attempts=attempt, tokens_in=tokens_in, tokens_out=tokens_out,
+                              retry_error=last_error or None)
         except AnswerParseError as exc:
             last_error = str(exc)
             metrics.LLM_RETRIES.inc()
