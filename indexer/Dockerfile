@@ -1,4 +1,4 @@
-# rahbar-indexer: the only writer of the Chroma collection (a Job, so it exits).
+# rahbar-indexer: the ingestion Job, the only writer of the vector store (it exits).
 #
 # The build context is the REPOSITORY ROOT, because the image also carries corpus/fetch.py
 # and corpus/sources.yaml, which the Job's `fetch` initContainer runs to download the
@@ -32,4 +32,6 @@ RUN groupadd --gid 10001 app \
  && chown -R 10001:10001 /app
 USER 10001
 
-CMD ["python", "-m", "pipeline.run"]
+# Default: ingest the batch named by $BATCH (batch-a when unset) from /lake/inbox.
+# Other modes: --delete DOC_ID, --rollback DOC_ID [--to V], --reindex-from-lake --release R
+CMD ["python", "-m", "pipeline.ingest"]

@@ -1,90 +1,85 @@
-# RAHBAR starter Makefile. `make` or `make help` lists the targets.
-# Targets marked (needs yours) work once you have written the Dockerfiles or manifests.
+# RAHBAR-RAGOps. Run from WSL (bash) in the repository: `make` lists the targets.
+# The cluster is the minikube profile `ragops` (6 GB); everything lives in namespace `ragops`.
 
 SHELL := /bin/bash
-# A gitignored .env at the repo root (KEY=value lines, e.g. LLM_API_KEY=...) is loaded when
-# present, so `make secret` needs no `export`. It is never committed (.gitignore) and never
-# read by the images: the key reaches the cluster only through the Kubernetes Secret.
+# A gitignored .env (LLM_API_KEY=...) is loaded when present, so `make secret` needs no
+# export. The key reaches the cluster only through the Kubernetes Secret.
 -include .env
 export LLM_API_KEY
-NS ?= rahbar
+NS ?= ragops
+PROFILE ?= ragops
 TAG ?= dev
 PY ?= python3
-VENV ?= .venv
+VENV ?= .venv-linux
 BIN := $(abspath $(VENV))/bin
-# The Ingress address. On Linux this is the minikube IP. On macOS or Windows with the
-# docker driver, run `minikube tunnel` in another terminal and use INGRESS_IP=127.0.0.1.
-INGRESS_IP ?= $(shell minikube ip 2>/dev/null)
-HOST ?= rahbar.local
+BATCH ?= batch-a
+DIR ?= batches/batch-b
 
 .DEFAULT_GOAL := help
-.PHONY: help install test lint dev cluster images validate apply secret index ask fetch eval eval-fixtures check
+.PHONY: help install test lint cluster images secret apply ingest upload eval eval-candidate \
+        gate coverage pull top golden
 
 help: ## list the targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-15s %s\n", $$1, $$2}'
 
-install: ## create .venv and install the api, indexer and tool dependencies
+install: ## create the Linux venv with the api, indexer and eval dependencies
 	$(PY) -m venv $(VENV)
 	$(BIN)/pip install -q --upgrade pip
-	$(BIN)/pip install -q -r api/requirements-dev.txt -r indexer/requirements-dev.txt
+	$(BIN)/pip install -q -r api/requirements-dev.txt -r indexer/requirements-dev.txt reportlab==4.2.5
 
-test: ## run the api and indexer tests (stubs only: no cluster, no model, no network)
+test: ## unit tests: api, indexer, eval (no cluster, no model, no network)
 	cd api && $(BIN)/pytest -q
 	cd indexer && $(BIN)/pytest -q
+	$(BIN)/pytest -q eval/tests
 
-lint: ## ruff and mypy over everything in Python
-	$(BIN)/ruff check api indexer eval corpus
+lint: ## ruff over everything, mypy over the api
+	$(BIN)/ruff check api indexer eval batches corpus
 	cd api && $(BIN)/mypy app
-	cd indexer && $(BIN)/mypy pipeline
 
-dev: ## run the API with stubs on http://localhost:8000, serving the chat UI too
-	cd api && SERVE_UI_DIR=../ui RETRIEVER=stub LLM_PROVIDER=stub REDIS_HOST= $(BIN)/uvicorn app.main:app --reload --port 8000
+golden: ## check the golden set (the group's hand work included)
+	$(BIN)/python eval/check_golden.py
 
-cluster: ## start minikube with Calico, then enable metrics-server and ingress
-	minikube start --driver=docker --cni=calico --memory=6144 --cpus=4
-	minikube addons enable metrics-server
-	minikube addons enable ingress
+cluster: ## start the ragops minikube profile with Calico and metrics-server
+	minikube start -p $(PROFILE) --driver=docker --cni=calico --memory=6144 --cpus=4
+	minikube -p $(PROFILE) addons enable metrics-server
 
-images: ## build the three images and load them into minikube
+images: ## build rahbar-api, rahbar-indexer and rahbar-eval and load them into minikube
 	docker build -t rahbar-api:$(TAG) api
 	docker build -f indexer/Dockerfile -t rahbar-indexer:$(TAG) .
-	docker build -t rahbar-ui:$(TAG) ui
-	minikube image load rahbar-api:$(TAG)
-	minikube image load rahbar-indexer:$(TAG)
-	minikube image load rahbar-ui:$(TAG)
+	docker build -f eval/Dockerfile -t rahbar-eval:$(TAG) .
+	minikube -p $(PROFILE) image load rahbar-api:$(TAG)
+	minikube -p $(PROFILE) image load rahbar-indexer:$(TAG)
+	minikube -p $(PROFILE) image load rahbar-eval:$(TAG)
 
-validate: ## render every overlay with kustomize and check it against the Kubernetes schemas
-	@for o in dev dev-hosted dev-ollama-incluster prod ci; do \
-	  echo "== k8s/overlays/$$o"; \
-	  kustomize build k8s/overlays/$$o | kubeconform -strict -ignore-missing-schemas -summary || exit 1; \
-	  kustomize build k8s/overlays/$$o | bash scripts/check_namespace.sh || exit 1; \
-	done
-
-apply: ## apply the dev overlay
-	kubectl apply -k k8s/overlays/dev
-
-secret: ## create the LLM key Secret from the LLM_API_KEY variable; never from a file
-	@test -n "$$LLM_API_KEY" || { echo "export LLM_API_KEY=... first"; exit 1; }
+secret: ## create the Secret from LLM_API_KEY (shell or .env); never from a file in git
+	@test -n "$$LLM_API_KEY" || { echo "put LLM_API_KEY=... in .env or export it first"; exit 1; }
+	kubectl create namespace $(NS) --dry-run=client -o yaml | kubectl apply -f -
 	kubectl create secret generic rahbar-secret -n $(NS) \
 	  --from-literal=LLM_API_KEY="$$LLM_API_KEY" --dry-run=client -o yaml | kubectl apply -f -
 
-index: ## run the indexer once, from the CronJob's template (needs yours: CronJob reindex)
-	kubectl create job --from=cronjob/reindex reindex-$$(date +%s) -n $(NS)
-	@echo "watch it with: kubectl get jobs -n $(NS) -w"
+apply: ## apply every long-running object (kubectl apply -k k8s/)
+	kubectl apply -k k8s/
 
-ask: ## ask through the Ingress: make ask Q="What CGPA puts a student on academic warning?"
-	@curl -s -X POST "http://$(INGRESS_IP)/api/ask" -H "Host: $(HOST)" \
-	  -H 'Content-Type: application/json' -d "$$(Q="$(Q)" $(PY) -c 'import json,os; print(json.dumps({"question": os.environ["Q"]}))')" \
-	  | $(PY) -m json.tool
+ingest: ## run the ingestion Job on a batch: make ingest BATCH=batch-b
+	bash scripts/run_job.sh k8s/ingest-job.yaml BATCH=$(BATCH)
 
-fetch: ## download the documents listed in corpus/sources.yaml
-	$(BIN)/python corpus/fetch.py
+upload: ## copy a folder into the lake inbox and ingest it: make upload DIR=... BATCH=...
+	bash scripts/upload_batch.sh $(DIR) $(BATCH)
 
-eval: ## score eval/golden.yaml through the Ingress and apply the CI gate
-	$(BIN)/python eval/run_eval.py --api "http://$(INGRESS_IP)" --host $(HOST)
+eval: ## the Part B suite as a Job against the live api, then the gate
+	bash scripts/run_job.sh k8s/eval-job.yaml
 
-eval-fixtures: ## score the CI fixture golden set against a local `make dev`
-	$(BIN)/python eval/run_eval.py --api http://localhost:8000 --golden eval/fixtures/golden.fixture.yaml --baseline eval/fixtures/baseline.fixture.json --out /tmp/rahbar-fixture-results.json
+eval-candidate: ## the Part B suite as a Job against api-candidate, then the gate
+	bash scripts/run_job.sh k8s/eval-job-candidate.yaml
 
-check: ## run the submission checker
-	$(PY) scripts/check_submission.py
+gate: ## re-apply the gate (thresholds from the ConfigMap) to the newest candidate result
+	bash scripts/run_job.sh k8s/jobs/gate-job.yaml
+
+coverage: ## live-query coverage as a Job
+	bash scripts/run_job.sh k8s/jobs/coverage-job.yaml
+
+pull: ## copy reports, results and traces from the cluster into eval/results and traces/
+	bash scripts/pull_results.sh
+
+top: ## sample kubectl top pods every 10 s into eval/results/resources-<ts>.txt (Ctrl-C to stop)
+	bash scripts/sample_top.sh

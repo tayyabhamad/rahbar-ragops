@@ -1,5 +1,7 @@
-# Root build context: used only by `docker build -f indexer/Dockerfile .` (the indexer
-# image needs indexer/ and corpus/fetch.py + corpus/sources.yaml). Everything else stays out.
+# Root build context, used by two images:
+#   docker build -f indexer/Dockerfile .   (indexer/, corpus/fetch.py, corpus/sources.yaml)
+#   docker build -f eval/Dockerfile .      (eval/*.py and data, corpus/sources.yaml, batches/batch-b)
+# Everything else stays out.
 .git
 .github
 .gitignore
@@ -21,12 +23,17 @@ docs
 k8s
 ui
 api
-eval
+eval/tests
+eval/results
+eval/.page-cache
+eval/human_labels.jsonl
 scripts
+report
 indexer/tests
 indexer/Dockerfile
 indexer/.dockerignore
 **/*.md
+!batches/batch-b/*.md
 Makefile
 .env
 .env.*
