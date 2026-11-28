@@ -1,0 +1,70 @@
+{
+  "run": "20261128T154900Z-live.json",
+  "n": 8,
+  "agree": 6,
+  "rate": 0.75,
+  "disagreements": [
+    {
+      "question_id": "g22",
+      "labeller": "Tayyab Hamad",
+      "human": true,
+      "judge": false
+    },
+    {
+      "question_id": "h04",
+      "labeller": "Tayyab Hamad",
+      "human": true,
+      "judge": false
+    }
+  ],
+  "labels": [
+    {
+      "question_id": "g22",
+      "labeller": "Tayyab Hamad",
+      "human": true,
+      "judge": false
+    },
+    {
+      "question_id": "h04",
+      "labeller": "Tayyab Hamad",
+      "human": true,
+      "judge": false
+    },
+    {
+      "question_id": "g24",
+      "labeller": "Tayyab Hamad",
+      "human": true,
+      "judge": true
+    },
+    {
+      "question_id": "g05",
+      "labeller": "Tayyab Hamad",
+      "human": true,
+      "judge": true
+    },
+    {
+      "question_id": "h01",
+      "labeller": "Tayyab Hamad",
+      "human": true,
+      "judge": true
+    },
+    {
+      "question_id": "h05",
+      "labeller": "Tayyab Hamad",
+      "human": true,
+      "judge": true
+    },
+    {
+      "question_id": "g21",
+      "labeller": "Tayyab Hamad",
+      "human": true,
+      "judge": true
+    },
+    {
+      "question_id": "g13",
+      "labeller": "Tayyab Hamad",
+      "human": true,
+      "judge": true
+    }
+  ]
+}
