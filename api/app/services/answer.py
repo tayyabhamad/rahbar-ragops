@@ -144,6 +144,10 @@ def answer_question(
         kept, rail_actions = scan_passages(candidates)
         actions.extend(a.as_dict() for a in rail_actions)
     best = max((p.score for p in kept), default=0.0)
+    if candidates:
+        metrics.TOP1_SIMILARITY.observe(max(p.score for p in candidates))
+    for action in actions:
+        metrics.INJECTION_FLAGGED.labels(target=action["target"]).inc()
 
     # 7. Relevance floor, then 8 + 9. generate and validate.
     fallback = False
@@ -194,6 +198,8 @@ def answer_question(
                     generation)
 
     latency = clock.finish()
+    for stage, ms in latency.items():
+        metrics.STAGE_LATENCY.labels(stage=stage).observe(ms / 1000)
     if return_context:
         response.contexts = [_context(p) for p in kept]
         response.stages_ms = latency

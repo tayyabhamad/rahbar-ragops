@@ -44,10 +44,24 @@ TOKENS_PER_REQUEST = Histogram("rahbar_tokens_per_request", "Tokens per model ca
                                ["direction"],
                                buckets=(64, 128, 256, 512, 1024, 2048, 4096, 8192))
 
+# RAGOps (D3): what the paper's monitorability quality asks to watch over time.
+TOP1_SIMILARITY = Histogram("rahbar_top1_similarity",
+                            "Best retrieval similarity per question (before the floor)",
+                            buckets=[i / 20 for i in range(1, 21)])
+STAGE_LATENCY = Histogram("rahbar_stage_seconds", "Latency per pipeline stage", ["stage"],
+                          buckets=_STAGE_BUCKETS)
+INJECTION_FLAGGED = Counter("rahbar_injection_flagged_total",
+                            "Injection attempts flagged by the rails, by target",
+                            ["target"])   # passage | query
+
 for _result in ("hit", "miss", "skipped", "error"):
     CACHE_LOOKUPS.labels(result=_result)
-for _reason in ("floor", "model", "no_valid_citation"):
+for _reason in ("floor", "model", "no_valid_citation", "rail"):
     ABSTENTIONS.labels(reason=_reason)
+for _target in ("passage", "query"):
+    INJECTION_FLAGGED.labels(target=_target)
+for _stage in ("rewrite", "embed", "cache", "retrieve", "rail", "generate", "validate", "total"):
+    STAGE_LATENCY.labels(stage=_stage)
 
 
 @router.get("/metrics")

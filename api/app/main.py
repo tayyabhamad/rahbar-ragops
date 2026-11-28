@@ -22,7 +22,7 @@ from .embedding import Embedder
 from .logjson import configure_logging, request_id_var
 from .providers.llm import get_provider
 from .retrieval import get_retriever
-from .routes import ask, health, metrics
+from .routes import ask, health, metrics, suite
 from .services.cache import SemanticCache
 from .services.readiness import check_readiness
 from .services.trace import TraceWriter
@@ -38,7 +38,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.retriever = get_retriever(settings)
     app.state.provider = get_provider(settings)
     app.state.cache = SemanticCache(settings) if settings.cache_enabled else None
-    app.state.expected_dimension = Embedder(settings).dimension
+    app.state.embedder = Embedder(settings)
+    app.state.expected_dimension = app.state.embedder.dimension
     app.state.last_generation = None
     app.state.tracer = TraceWriter(settings.traces_dir, settings.pod_name)
     # This process only reads the index. The indexer Job writes it.
@@ -99,6 +100,7 @@ async def request_context(request: Request, call_next):  # type: ignore[no-untyp
 app.include_router(health.router)
 app.include_router(metrics.router)
 app.include_router(ask.router)
+app.include_router(suite.router)
 
 # Development only: `make dev` serves the chat UI from this process, so you can try it
 # without a cluster. On Kubernetes the ui Deployment serves it and this stays unset.
