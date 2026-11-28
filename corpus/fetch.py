@@ -92,10 +92,10 @@ def load_sources() -> list[dict]:
     return docs
 
 
-def fetch(force: bool) -> int:
+def fetch(force: bool, out: Path = RAW, prune: bool = False) -> int:
     docs = load_sources()
-    RAW.mkdir(exist_ok=True)
-    index_path = RAW / "_index.json"
+    out.mkdir(parents=True, exist_ok=True)
+    index_path = out / "_index.json"
     previous = {e["name"]: e for e in json.loads(index_path.read_text())} \
         if index_path.exists() else {}
     entries, failures = [], []
@@ -104,10 +104,11 @@ def fetch(force: bool) -> int:
         for doc in docs:
             name, url = doc["name"], normalise(doc["url"])
             old = previous.get(name)
-            if old and not force and (RAW / old["file"]).exists() and old["url"] == url:
+            if old and not force and (out / old["file"]).exists() and old["url"] == url:
                 print(f"  have    {old['file']}")
                 entries.append({**old, "doc_version": doc.get("doc_version", "unknown"),
-                                "superseded": bool(doc.get("superseded", False))})
+                                "superseded": bool(doc.get("superseded", False)),
+                                **({"doc_id": doc["doc_id"]} if doc.get("doc_id") else {})})
                 continue
             print(f"  fetch   {name}")
             try:
@@ -119,7 +120,7 @@ def fetch(force: bool) -> int:
                     raise RuntimeError("Google Drive returned a web page, not the file "
                                        "(too large for direct download, or not shared publicly)")
                 file = slug(name) + guess_extension(url, content_type)
-                (RAW / file).write_bytes(response.content)
+                (out / file).write_bytes(response.content)
                 entries.append({
                     "name": name, "url": url, "file": file, "bytes": len(response.content),
                     "sha256": hashlib.sha256(response.content).hexdigest(),
@@ -127,6 +128,7 @@ def fetch(force: bool) -> int:
                     "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                     "doc_version": doc.get("doc_version", "unknown"),
                     "superseded": bool(doc.get("superseded", False)),
+                    **({"doc_id": doc["doc_id"]} if doc.get("doc_id") else {}),
                 })
                 print(f"          {file}, {len(response.content):,} bytes")
             except Exception as exc:  # report every failure, keep going
@@ -135,8 +137,17 @@ def fetch(force: bool) -> int:
             time.sleep(PAUSE_SECONDS)
 
     index_path.write_text(json.dumps(entries, indent=2), encoding="utf-8")
-    write_manifest(entries)
-    print(f"\n{len(entries)} documents in corpus/raw, manifest written to corpus/MANIFEST.md")
+    if prune:     # the inbox is the batch's declared content: drop what sources.yaml dropped
+        keep = {e["file"] for e in entries} | {"_index.json"}
+        for path in out.iterdir():
+            if path.is_file() and path.name not in keep:
+                print(f"  prune   {path.name}")
+                path.unlink()
+    if out == RAW:
+        write_manifest(entries)
+        print(f"\n{len(entries)} documents in corpus/raw, manifest written to corpus/MANIFEST.md")
+    else:
+        print(f"\n{len(entries)} documents in {out}")
     if failures:
         print(f"{len(failures)} failed; fix their URLs in sources.yaml and run again:")
         for name, reason in failures:
@@ -229,12 +240,16 @@ def main() -> int:
     group.add_argument("--force", action="store_true", help="download everything again")
     group.add_argument("--verify", action="store_true", help="check local files against MANIFEST.md")
     group.add_argument("--list", metavar="URL", help="list document links on an index page")
+    parser.add_argument("--out", type=Path, default=RAW,
+                        help="download into this folder instead of corpus/raw (the lake inbox)")
+    parser.add_argument("--prune", action="store_true",
+                        help="delete files in --out that sources.yaml no longer lists")
     args = parser.parse_args()
     if args.verify:
         return verify()
     if args.list:
         return list_documents(args.list)
-    return fetch(force=args.force)
+    return fetch(force=args.force, out=args.out, prune=args.prune)
 
 
 if __name__ == "__main__":

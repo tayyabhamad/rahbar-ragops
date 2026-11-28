@@ -1,9 +1,11 @@
-# Copy this file to corpus/sources.yaml, keep the documents you want, drop or add
-# others, then run:  python corpus/fetch.py
+# Batch A: the public FAST-NUCES documents RAHBAR answers from. They are never committed;
+# the ingestion Job's fetch initContainer downloads them into /lake/inbox/batch-a:
+#   python fetch.py --force --prune --out /lake/inbox/batch-a
 #
-# Every entry needs a name and a url. doc_version and superseded become chunk
-# metadata (section 3.1): they are how your retriever tells the current rule from
-# the repealed one.
+# Every entry needs a name and a url. A3 adds `doc_id`, the lineage key: two versions of
+# one policy share it, and the verification stage's recency check (A1) decides which one
+# is current. The A2 `superseded` flag is gone: a newer version supersedes an older one
+# because its doc_version is higher, not because a file says so.
 #
 # These FAST-NUCES documents were checked on 1 November 2026. Websites change:
 # confirm each one downloads, and check the file is what its name says.
@@ -11,61 +13,59 @@
 
 documents:
 
-  # Property 2: two versions of one policy (and 7: exact clause numbers)
+  # Two versions of one policy (doc_id academic-rules): 2023-08 is archived by 2026-06.
   - name: Undergraduate Academic Rules (Aug 2023)
+    doc_id: academic-rules
     url: http://nu.edu.pk/public/downloads/Academic-Rules-Undergrad-Aug-2023.pdf
     doc_version: "2023-08"
-    superseded: true
-    notes: Still linked from /Student/RulesUndergrad. Did not open on 1 Nov 2026; confirm it downloads.
+    notes: Image-only (scanned); the Job OCRs it.
 
   - name: Academic Rules Handbook (Jun 2026)
+    doc_id: academic-rules
     url: https://nu.edu.pk/public/downloads/Academic_Rules_Handbook_2026.pdf
     doc_version: "2026-06"
-    superseded: false
     notes: About 53 pages, numbered clauses (attendance 1.21, academic warning 5.4).
 
   - name: Prospectus 2026 - Academic Rules and Regulations
+    doc_id: prospectus-academic-rules
     url: https://nu.edu.pk/Admissions/ProspectusUpload/Academic Rules and Regulations.pdf
     doc_version: "2026"
-    superseded: false
     notes: The same rules in 5 pages with different clause numbers (attendance is clause 1 here).
 
-  # Property 5: long definitions
   - name: Student Handbook (Jun 2026)
+    doc_id: student-handbook
     url: https://nu.edu.pk/public/downloads/Student_Handbook_2026.pdf
     doc_version: "2026-06"
-    superseded: false
 
-  # Property 4: tables, and versions over time
+  # Annual reports are a series, not versions of each other: separate doc_ids.
   - name: Annual Report 2019-20
+    doc_id: annual-report-2019-20
     url: https://nu.edu.pk/public/downloads/AnnualReportForm/Annual Report 2019-20.pdf
     doc_version: "2019-20"
-    superseded: false
 
   - name: Annual Report 2023-24
+    doc_id: annual-report-2023-24
     url: https://nu.edu.pk/public/downloads/AnnualReportForm/Annual Report 2023-24.pdf
     doc_version: "2023-24"
-    superseded: false
 
-  # Property 4: tables in HTML pages (your extract stage must handle .html)
+  # Tables in HTML pages. Batch B ships a newer fee-structure version (2027-28).
   - name: Fee Structure page
+    doc_id: fee-structure
     url: https://www.nu.edu.pk/Admissions/FeeStructure
     doc_version: "2026-27"
-    superseded: false
 
   - name: Grading page
+    doc_id: grading-page
     url: https://www.nu.edu.pk/Student/Grading
     doc_version: "2026"
-    superseded: false
 
-  # Property 3: probably scanned (no text came back on 1 Nov 2026).
-  # Confirm with:  pdffonts corpus/raw/<file>.pdf   (an empty font list means image-only)
+  # Scanned (no text layer); the Job OCRs it.
   - name: Faculty Entrepreneurship and Technical Start-ups Policy
+    doc_id: startup-policy
     url: https://nu.edu.pk/OricResources/ResearchPolicies/27.pdf?20220530
     doc_version: "2022-05"
-    superseded: false
 
-  # Property 6: a deliberately absent topic. Leave the document that covers it OUT,
-  # and write must-abstain golden questions about it. Example: hostel rules.
+  # A deliberately absent topic: hostel and transport rules are left OUT, and the golden
+  # set has must-abstain questions about them.
   # - name: Prospectus - Transport and Hostel Facilities
   #   url: https://nu.edu.pk/Admissions/ProspectusUpload/Transport and Hostel Facilities.pdf

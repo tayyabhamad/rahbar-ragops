@@ -19,6 +19,8 @@ class IndexerSettings:
     embed_provider: str = "ollama"      # EMBED_PROVIDER: ollama | hosted
     hosted_base_url: str = ""           # OpenAI-compatible base URL for hosted embeddings
     llm_api_key: str = field(default="", repr=False)   # from the Secret; never logged
+    lake_root: str = "/lake"            # the data-lake PVC (A3)
+    releases_root: str = "/releases"    # one mounted release ConfigMap per subdirectory
 
 
 def get_settings() -> IndexerSettings:
@@ -34,4 +36,6 @@ def get_settings() -> IndexerSettings:
         embed_provider=os.environ.get("EMBED_PROVIDER", "ollama"),
         hosted_base_url=os.environ.get("HOSTED_BASE_URL", ""),
         llm_api_key=os.environ.get("LLM_API_KEY", ""),
+        lake_root=os.environ.get("LAKE_ROOT", "/lake"),
+        releases_root=os.environ.get("RELEASES_ROOT", "/releases"),
     )
