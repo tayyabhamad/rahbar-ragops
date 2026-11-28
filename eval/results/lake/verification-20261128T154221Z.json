@@ -1,0 +1,274 @@
+{
+  "run_id": "20261128T154221Z",
+  "summary": {
+    "checked": 9,
+    "passed": 9,
+    "quarantined": 0,
+    "unchanged": 9,
+    "failures_by_check": {
+      "quality": 0,
+      "completeness": 0,
+      "recency": 0,
+      "uniqueness": 0
+    }
+  },
+  "documents": [
+    {
+      "file": "undergraduate-academic-rules-aug-2023.pdf",
+      "doc_id": "academic-rules",
+      "version": "2023-08",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [
+        "date",
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        }
+      }
+    },
+    {
+      "file": "academic-rules-handbook-jun-2026.pdf",
+      "doc_id": "academic-rules",
+      "version": "2026-06",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [
+        "date",
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        }
+      }
+    },
+    {
+      "file": "annual-report-2019-20.pdf",
+      "doc_id": "annual-report-2019-20",
+      "version": "2019-20",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [
+        "date",
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        }
+      }
+    },
+    {
+      "file": "annual-report-2023-24.pdf",
+      "doc_id": "annual-report-2023-24",
+      "version": "2023-24",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [
+        "date",
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        }
+      }
+    },
+    {
+      "file": "fee-structure-page.html",
+      "doc_id": "fee-structure",
+      "version": "2026-27",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        }
+      }
+    },
+    {
+      "file": "grading-page.html",
+      "doc_id": "grading-page",
+      "version": "2026",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        }
+      }
+    },
+    {
+      "file": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "doc_id": "prospectus-academic-rules",
+      "version": "2026",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        }
+      }
+    },
+    {
+      "file": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+      "doc_id": "startup-policy",
+      "version": "2022-05",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        }
+      }
+    },
+    {
+      "file": "student-handbook-jun-2026.pdf",
+      "doc_id": "student-handbook",
+      "version": "2026-06",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [
+        "date",
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T153702Z"
+        }
+      }
+    }
+  ]
+}

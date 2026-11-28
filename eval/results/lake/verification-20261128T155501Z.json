@@ -1,0 +1,123 @@
+{
+  "run_id": "20261128T155501Z",
+  "summary": {
+    "checked": 4,
+    "passed": 4,
+    "quarantined": 0,
+    "unchanged": 4,
+    "failures_by_check": {
+      "quality": 0,
+      "completeness": 0,
+      "recency": 0,
+      "uniqueness": 0
+    }
+  },
+  "documents": [
+    {
+      "file": "student-conduct-addendum-2026.md",
+      "doc_id": "conduct-addendum",
+      "version": "2026-09",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        }
+      }
+    },
+    {
+      "file": "fee-structure-2027-28.html",
+      "doc_id": "fee-structure",
+      "version": "2027-28",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        }
+      }
+    },
+    {
+      "file": "library-borrowing-rules-2026.md",
+      "doc_id": "library-rules",
+      "version": "2026-01",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        }
+      }
+    },
+    {
+      "file": "scholarship-renewal-policy-2026.pdf",
+      "doc_id": "scholarship-renewal",
+      "version": "2026-07",
+      "action": "unchanged",
+      "passed": true,
+      "inferred": [
+        "date"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unchanged since run 20261128T155350Z"
+        }
+      }
+    }
+  ]
+}

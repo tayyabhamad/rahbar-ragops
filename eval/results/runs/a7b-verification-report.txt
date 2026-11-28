@@ -1,0 +1,19 @@
+### a7b-verification-report: $ kubectl exec -n ragops deploy/toolbox -- sh -c cat $(ls -t /lake/reports/verification-*.md | head -1)
+# Verification report, run 20261128T155350Z
+
+12 documents: 4 passed, 8 quarantined, 0 unchanged. Failures by check: quality 3, completeness 2, recency 1, uniqueness 3.
+
+| File | doc_id@version | quality | completeness | recency | uniqueness | Action |
+| --- | --- | --- | --- | --- | --- | --- |
+| academic-rules-2022.pdf | academic-rules@2022-08 | pass: 457 characters, letters 95%, word-like 92% | pass: metadata complete (inferred: date) | **FAIL**: stale: a newer version 2026-06 of academic-rules is already current | pass: unique (closest: prospectus-academic-rules, cosine 0.816) | quarantine |
+| blank-form.pdf | blank-form@2026 | **FAIL**: empty: 0 characters of text (minimum 200) | pass: metadata complete (inferred: date) | pass: first version of blank-form | pass: unique | quarantine |
+| student-conduct-addendum-2026.md | conduct-addendum@2026-09 | pass: 612 characters, letters 96%, word-like 94% | pass: metadata complete | pass: first version of conduct-addendum | pass: unique (closest: student-handbook, cosine 0.741) | index |
+| exam-rescheduling-policy-2026.pdf | exam-rescheduling@2026-08 | **FAIL**: extraction failed: PdfminerException: Unexpected EOF | **FAIL**: truncated: no %%EOF marker at the end of the PDF | pass: first version of exam-rescheduling | pass: unique | quarantine |
+| fee-structure-2027-28.html | fee-structure@2027-28 | pass: 550 characters, letters 80%, word-like 65% | pass: metadata complete | pass: newer than the current version: supersedes 2026-27 | pass: unique (closest: prospectus-academic-rules, cosine 0.694) | supersede:2026-27 |
+| garbled-circular.pdf | garbled-circular@2026-10 | **FAIL**: garbled: letters 75% (min 60%), word-like tokens 0% (min 50%), replacement chars 0.0% | pass: metadata complete (inferred: date) | pass: first version of garbled-circular | pass: unique (closest: student-handbook, cosine 0.556) | quarantine |
+| library-borrowing-rules-2026.md | library-rules@2026-01 | pass: 1122 characters, letters 95%, word-like 94% | pass: metadata complete | pass: first version of library-rules | pass: unique (closest: academic-rules, cosine 0.743) | index |
+| library-borrowing-rules-2026-copy.md | library-rules-copy@2026-01 | pass: 1122 characters, letters 95%, word-like 94% | pass: metadata complete | pass: first version of library-rules-copy | **FAIL**: exact duplicate of library-rules (same text) | quarantine |
+| scholarship-renewal-policy-2026.pdf | scholarship-renewal@2026-07 | pass: 1393 characters, letters 95%, word-like 94% | pass: metadata complete (inferred: date) | pass: first version of scholarship-renewal | pass: unique (closest: prospectus-academic-rules, cosine 0.823) | index |
+| scholarship-renewal-policy-2026-draft.pdf | scholarship-renewal-draft@2026-06 | pass: 1397 characters, letters 95%, word-like 94% | pass: metadata complete (inferred: date) | pass: first version of scholarship-renewal-draft | **FAIL**: near-duplicate of scholarship-renewal (cosine 0.997 >= 0.97) | quarantine |
+| scholarship-renewal-policy-mirror.pdf | scholarship-renewal-mirror@2026-07 | pass: 1393 characters, letters 95%, word-like 94% | pass: metadata complete (inferred: date) | pass: first version of scholarship-renewal-mirror | **FAIL**: exact duplicate of scholarship-renewal (same file bytes) | quarantine |
+| transport-notice.md | transport-notice@None | pass: 392 characters, letters 98%, word-like 100% | **FAIL**: missing title, version/date | pass: no version or date to compare | pass: unique (closest: academic-rules, cosine 0.667) | quarantine |

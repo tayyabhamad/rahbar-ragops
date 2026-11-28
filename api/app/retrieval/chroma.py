@@ -26,7 +26,7 @@ from .base import RetrievalResult
 
 log = logging.getLogger("rahbar.retrieval")
 
-_INFO_TTL_SECONDS = 15.0
+_INFO_TTL_SECONDS = 2.0   # how stale the index generation (cache namespace) may be
 
 
 class ChromaRetriever:
@@ -67,10 +67,15 @@ class ChromaRetriever:
         return self._collection
 
     def collection_info(self, max_age: float = _INFO_TTL_SECONDS) -> dict[str, Any]:
+        """Count and metadata of the collection, refreshed at most every `max_age` seconds.
+        The collection object is fetched again on every refresh: the client-side object
+        keeps the metadata it was created with, so reusing it would hide a new
+        index_generation after a re-index and the cache would keep serving old answers."""
         now = time.monotonic()
         if self._info is None or now - self._info_at > max_age:
             try:
-                collection = self.collection()
+                collection = self.client.get_collection(self.settings.collection)
+                self._collection = collection
                 self._info = {"count": int(collection.count()),
                               "metadata": dict(collection.metadata or {})}
             except Exception:

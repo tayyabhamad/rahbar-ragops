@@ -1,0 +1,4 @@
+job/baseline started in namespace ragops (15:53:06Z); waiting up to 3600s
+rahbar-eval: MODE=baseline API=http://api:8000 LABEL=live RESULTS=/results
+baseline <- /results/20261128T154900Z-live.json
+job/baseline: complete

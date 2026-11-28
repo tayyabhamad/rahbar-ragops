@@ -1,0 +1,46 @@
+{
+  "run_id": "20261128T154221Z",
+  "mode": "batch",
+  "batch": "batch-a",
+  "outcomes": {
+    "new": [],
+    "changed": [],
+    "unchanged": [
+      "academic-rules@2023-08",
+      "academic-rules@2026-06",
+      "annual-report-2019-20@2019-20",
+      "annual-report-2023-24@2023-24",
+      "fee-structure@2026-27",
+      "grading-page@2026",
+      "prospectus-academic-rules@2026",
+      "startup-policy@2022-05",
+      "student-handbook@2026-06"
+    ],
+    "superseded": [],
+    "quarantined": [],
+    "deleted": [],
+    "restored": []
+  },
+  "chunks_embedded": {
+    "rahbar-v1": 0
+  },
+  "chunks_deleted": {
+    "rahbar-v1": 0
+  },
+  "chunks_by_doc_id": {
+    "rahbar-v1": {
+      "academic-rules": 171,
+      "annual-report-2019-20": 66,
+      "annual-report-2023-24": 232,
+      "fee-structure": 8,
+      "grading-page": 9,
+      "prospectus-academic-rules": 34,
+      "startup-policy": 26,
+      "student-handbook": 157
+    }
+  },
+  "orphans": {
+    "rahbar-v1": []
+  },
+  "verification_report": "reports/verification-20261128T154221Z.json"
+}

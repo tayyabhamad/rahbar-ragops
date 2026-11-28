@@ -1,0 +1,48 @@
+### a8-rollback-fee-structure: $ bash scripts/run_job.sh k8s/ingest-job.yaml INGEST_ARGS=--rollback fee-structure
+job/ingest-rollback-205425 started in namespace ragops (15:54:25Z); waiting up to 3600s
+{"ts": "2026-11-28T15:54:28Z", "logger": "rahbar.ingest", "msg": "ingest starting", "run_id": "20261128T155428Z", "releases": ["release-bad", "release-v1", "release-v2", "release-v3"], "pod": "ingest-rollback-205425-dq8fv"}
+{"ts": "2026-11-28T15:54:30Z", "logger": "rahbar.ingest", "msg": "run finished", "run_id": "20261128T155428Z", "mode": "rollback", "batch": null, "superseded": ["fee-structure@2027-28"], "restored": ["fee-structure@2026-27"], "chunks_embedded": {"rahbar-v1": 0}, "chunks_deleted": {"rahbar-v1": 0}, "orphans": {"rahbar-v1": []}}
+# Ingest report, run 20261128T155428Z (rollback)
+
+| Outcome | Count | Documents |
+| --- | ---: | --- |
+| new | 0 |  |
+| changed | 0 |  |
+| unchanged | 0 |  |
+| superseded | 1 | fee-structure@2027-28 |
+| quarantined | 0 |  |
+| deleted | 0 |  |
+| restored | 1 | fee-structure@2026-27 |
+
+| Collection | Chunks embedded | Chunks deleted | Orphans |
+| --- | ---: | ---: | --- |
+| rahbar-v1 | 0 | 0 | none |
+
+Chunks by doc_id in rahbar-v1 (read back from Chroma):
+
+| doc_id | chunks |
+| --- | ---: |
+| academic-rules | 171 |
+| annual-report-2019-20 | 66 |
+| annual-report-2023-24 | 232 |
+| conduct-addendum | 4 |
+| fee-structure | 12 |
+| grading-page | 9 |
+| library-rules | 7 |
+| prospectus-academic-rules | 34 |
+| scholarship-renewal | 2 |
+| startup-policy | 26 |
+| student-handbook | 157 |
+
+  have    undergraduate-academic-rules-aug-2023.pdf
+  have    academic-rules-handbook-jun-2026.pdf
+  have    prospectus-2026-academic-rules-and-regulations.pdf
+  have    student-handbook-jun-2026.pdf
+  have    annual-report-2019-20.pdf
+  have    annual-report-2023-24.pdf
+  have    fee-structure-page.html
+  have    grading-page.html
+  have    faculty-entrepreneurship-and-technical-start-ups-policy.pdf
+
+9 documents in /lake/inbox/batch-a
+job/ingest-rollback-205425: complete

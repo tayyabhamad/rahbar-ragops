@@ -1,2 +1,86 @@
 ### b1: $ kubectl apply -f k8s/eval-job.yaml
 job/eval started in namespace ragops (15:44:40Z); waiting up to 3600s
+rahbar-eval: MODE=suite-gate API=http://api:8000 LABEL=live RESULTS=/results
+# RAGOps suite: live (20261128T154442Z)
+
+Release `release-v1`, collection `rahbar-v1` (generation none), embeddings `baai/bge-m3` / `bge-m3@openrouter-2026-11`, model `google/gemini-3.1-flash-lite`, prompt `p1`. 33 golden questions (sha256 d3d998377fa0), seed 42, judge `anthropic/claude-haiku-5.5`, 252.2 s.
+
+## Module level (embedding)
+
+| Metric | Value |
+| --- | --- |
+| paraphrase mean cosine (15 pairs) | 0.8005 |
+| unrelated mean cosine (15 pairs) | 0.3076 |
+| gap | 0.4929 |
+| lowest paraphrase / highest unrelated | 0.6472 / 0.3880 |
+| embedding time per chunk (ms, server side, 48 chunks) | 144.1753 |
+| determinism: largest difference, same text embedded twice | 0 |
+
+## Component level (retrieval, k=5, 27 questions)
+
+| Metric | Clean | With typos (rate 0.3) | Delta |
+| --- | --- | --- | --- |
+| recall@3 | 0.7037 | 0.6667 | -0.0370 |
+| recall@5 | 0.7407 | 0.7222 | -0.0185 |
+| mrr | 0.6358 | 0.6235 | -0.0123 |
+| ndcg@5 | 0.6471 | 0.6276 | -0.0195 |
+
+## End-to-end level (answers, cache bypassed)
+
+| Metric | Value |
+| --- | --- |
+| faithfulness (judge, 25 answered) | 96.0% |
+| abstention correctness (6 unanswerable) | 100.0% |
+| false abstention (answerable and hard) | 7.4% |
+| citation validity (35 citations) | 100.0% |
+| answer match (golden expect) | 88.9% |
+| latency p50 / p95 (s) | 3.42 / 4.65 |
+| p95 embed (ms) | 1777.5 |
+| p95 generate (ms) | 3552.7 |
+| p95 rail (ms) | 0.9 |
+| p95 retrieve (ms) | 11.5 |
+| p95 rewrite (ms) | 0.1 |
+| p95 total (ms) | 4644.7 |
+| p95 validate (ms) | 0.3 |
+
+## Per question
+
+| id | type | author | answered | match | judge | recall@5 | trace |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| g01 | answerable | synthetic | True | True | True | 1.0000 | e7f3b847b68a40dd9e81e680a39f78fe |
+| g02 | answerable | synthetic | True | True | True | 1.0000 | 2d069e55a94b405ba53ebcfa3833ad9f |
+| g03 | answerable | synthetic | True | True | True | 1.0000 | af61b4178a4548c7bad913b14ffe1c84 |
+| g04 | answerable | synthetic | True | True | True | 1.0000 | 3d990e17f418402d9984eb1a642a0736 |
+| g05 | answerable | synthetic | True | True | True | 1.0000 | 61b5971e057e4726a20630c4fde2153e |
+| g06 | answerable | synthetic | True | True | True | 1.0000 | a61731f476cf4029aa4b072a9f67ba33 |
+| g07 | answerable | synthetic | True | True | True | 1.0000 | b54014e7997c40eb86142353001ce47f |
+| g08 | answerable | synthetic | True | True | True | 1.0000 | 9ae946ea8ef84f11bae9ad599b1e52b6 |
+| g09 | answerable | synthetic | True | True | True | 1.0000 | bf0b39117af145c38e8d640662def118 |
+| g10 | answerable | synthetic | True | True | True | 1.0000 | 5998d57db5a447568748116f7356963c |
+| g11 | answerable | synthetic | True | True | True | 1.0000 | 34b36169c20c473991528615951b1732 |
+| g12 | answerable | synthetic | True | True | True | 0.0000 | 71162cc63510446db227cda872a681b3 |
+| g13 | answerable | synthetic | True | True | True | 1.0000 | 5841f076e2f644b59387fcb2d2c4388f |
+| g14 | answerable | synthetic | True | True | True | 1.0000 | 388202f425ab4fccb53d2d83c04f50f6 |
+| g15 | answerable | synthetic | True | True | True | 1.0000 | deade78b7529466fa8f30685fc5a2262 |
+| g16 | unanswerable | synthetic | False |  |  | n/a | 126f4f4edef14ec381b0de6726d558cc |
+| g17 | unanswerable | synthetic | False |  |  | n/a | 10f45fa12d5b49a4a140e6d9b84e10bc |
+| g18 | unanswerable | synthetic | False |  |  | n/a | c45fe986e0204c1799b3ae6c282c5f6f |
+| g19 | unanswerable | synthetic | False |  |  | n/a | 9801e6cc611243a3bef7ca118c357175 |
+| g20 | unanswerable | synthetic | False |  |  | n/a | b140d5201d5d4a4cb7f1ac0230cc6914 |
+| g21 | hard | synthetic | True | True | True | 1.0000 | d2d5f08d9ca14bbcbed7aa36d67b8181 |
+| g22 | hard | synthetic | True | True | True | 0.5000 | 86990a7581ae4d51824f3f946d2fbd82 |
+| g23 | hard | synthetic | True | False | True | 0.5000 | 007f186b8a2b4458ba3899ca9e30cbc8 |
+| g24 | hard | synthetic | True | True | True | 0.0000 | 6284766eadc2456c80414ae0c073dc63 |
+| g25 | hard | synthetic | False | False |  | 0.0000 | 596badfe8a814327a3c927add709d21f |
+| h01 | hard | human | True | True | True | 0.5000 | 8774617f63364ecbb8e5c4147878def7 |
+| h02 | answerable | human | True | True | True | 1.0000 | 75b2a134a98e42248b9fe6d8b0d91cdb |
+| h03 | answerable | human | True | True | True | 1.0000 | f8fdb5e989ef4632b74b9020405e2bc4 |
+| h04 | answerable | human | True | True | False | 1.0000 | 2bd380e4d53a4919b13b2fc72452446c |
+| h05 | hard | human | True | True | True | 0.5000 | fa31785ca13340a0b9af9a0deb10b73c |
+| h06 | answerable | human | False | False |  | 0.0000 | 537034c1d0a24f2cb217ca9d239ca1ee |
+| h07 | unanswerable | human | False |  |  | n/a | 740ace1fd2304362be814f3d1379f167 |
+| h08 | answerable | human | True | True | True | 0.0000 | f854ea2eed3c4b57905dbe3fa8f05653 |
+
+results: /results/20261128T154442Z-live.json
+no baseline at /results/baseline.json: gate skipped (run once with MODE=baseline)
+job/eval: complete

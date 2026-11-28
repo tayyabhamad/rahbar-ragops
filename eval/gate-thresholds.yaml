@@ -4,11 +4,13 @@
 #
 # recall@5 may not drop by more than 2 points against the baseline (the brief's example).
 max_recall5_drop: 0.02
-# Placeholder until the baseline runs exist: set from the measured baseline faithfulness
-# with a margin for the judge's run-to-run variation (justification in eval/results/RUNLOG.md).
+# Baselines (eval/results/cluster): faithfulness 0.96 and 0.92 in two identical
+# runs before Batch B, 0.875 after. One answer of ~25 moves it by 4 points, so the
+# floor allows two more unsupported answers than the post-Batch-B baseline.
 min_faithfulness: 0.80
-# Placeholder until the baseline runs exist: set from the measured baseline p95 with
-# headroom for the hosted model's latency jitter.
-max_p95_latency_s: 20.0
+# Baselines: p95 4.65 s and 4.42 s before Batch B, 5.72 s after (hosted model).
+# 10 s is about 1.75x the slowest baseline: room for the provider's jitter, but a
+# release that doubles latency fails.
+max_p95_latency_s: 10.0
 # Abstention correctness on the unanswerable questions may not go below the baseline.
 max_abstention_drop: 0.0

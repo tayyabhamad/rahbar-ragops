@@ -1,0 +1,274 @@
+{
+  "run_id": "20261128T153702Z",
+  "summary": {
+    "checked": 9,
+    "passed": 9,
+    "quarantined": 0,
+    "unchanged": 0,
+    "failures_by_check": {
+      "quality": 0,
+      "completeness": 0,
+      "recency": 0,
+      "uniqueness": 0
+    }
+  },
+  "documents": [
+    {
+      "file": "undergraduate-academic-rules-aug-2023.pdf",
+      "doc_id": "academic-rules",
+      "version": "2023-08",
+      "action": "index",
+      "passed": true,
+      "inferred": [
+        "date",
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "25871 characters, letters 93%, word-like 91%, 24 OCR pages"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete (inferred: date, pages)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "first version of academic-rules"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique"
+        }
+      }
+    },
+    {
+      "file": "academic-rules-handbook-jun-2026.pdf",
+      "doc_id": "academic-rules",
+      "version": "2026-06",
+      "action": "supersede:2023-08",
+      "passed": true,
+      "inferred": [
+        "date",
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "77658 characters, letters 95%, word-like 92%, 5 OCR pages"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete (inferred: date, pages)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "newer than the current version: supersedes 2023-08"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique"
+        }
+      }
+    },
+    {
+      "file": "annual-report-2019-20.pdf",
+      "doc_id": "annual-report-2019-20",
+      "version": "2019-20",
+      "action": "index",
+      "passed": true,
+      "inferred": [
+        "date",
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "44536 characters, letters 93%, word-like 86%"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete (inferred: date, pages)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "first version of annual-report-2019-20"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: academic-rules, cosine 0.814)"
+        }
+      }
+    },
+    {
+      "file": "annual-report-2023-24.pdf",
+      "doc_id": "annual-report-2023-24",
+      "version": "2023-24",
+      "action": "index",
+      "passed": true,
+      "inferred": [
+        "date",
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "179039 characters, letters 92%, word-like 82%"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete (inferred: date, pages)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "first version of annual-report-2023-24"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: annual-report-2019-20, cosine 0.898)"
+        }
+      }
+    },
+    {
+      "file": "fee-structure-page.html",
+      "doc_id": "fee-structure",
+      "version": "2026-27",
+      "action": "index",
+      "passed": true,
+      "inferred": [
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "3076 characters, letters 88%, word-like 75%"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete (inferred: pages)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "first version of fee-structure"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: academic-rules, cosine 0.794)"
+        }
+      }
+    },
+    {
+      "file": "grading-page.html",
+      "doc_id": "grading-page",
+      "version": "2026",
+      "action": "index",
+      "passed": true,
+      "inferred": [
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "3933 characters, letters 90%, word-like 75%"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete (inferred: pages)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "first version of grading-page"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: academic-rules, cosine 0.818)"
+        }
+      }
+    },
+    {
+      "file": "prospectus-2026-academic-rules-and-regulations.pdf",
+      "doc_id": "prospectus-academic-rules",
+      "version": "2026",
+      "action": "index",
+      "passed": true,
+      "inferred": [
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "20646 characters, letters 94%, word-like 80%"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete (inferred: pages)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "first version of prospectus-academic-rules"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: academic-rules, cosine 0.943)"
+        }
+      }
+    },
+    {
+      "file": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf",
+      "doc_id": "startup-policy",
+      "version": "2022-05",
+      "action": "index",
+      "passed": true,
+      "inferred": [
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "9852 characters, letters 95%, word-like 94%, 8 OCR pages"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete (inferred: pages)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "first version of startup-policy"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: academic-rules, cosine 0.797)"
+        }
+      }
+    },
+    {
+      "file": "student-handbook-jun-2026.pdf",
+      "doc_id": "student-handbook",
+      "version": "2026-06",
+      "action": "index",
+      "passed": true,
+      "inferred": [
+        "date",
+        "pages"
+      ],
+      "checks": {
+        "quality": {
+          "passed": true,
+          "reason": "119909 characters, letters 95%, word-like 94%, 4 OCR pages"
+        },
+        "completeness": {
+          "passed": true,
+          "reason": "metadata complete (inferred: date, pages)"
+        },
+        "recency": {
+          "passed": true,
+          "reason": "first version of student-handbook"
+        },
+        "uniqueness": {
+          "passed": true,
+          "reason": "unique (closest: academic-rules, cosine 0.929)"
+        }
+      }
+    }
+  ]
+}

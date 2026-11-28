@@ -119,3 +119,27 @@ def test_passage_carries_doc_id_version_page_end() -> None:
     first = _retriever().retrieve("attendance requirement", 5)[0]
     assert (first.doc_id, first.doc_version, first.page, first.page_end) == (
         "academic-rules", "2026-06", 4, 5)
+
+
+def test_index_generation_follows_a_reindex() -> None:
+    """The client-side collection object keeps the metadata it was fetched with; the
+    retriever must fetch the collection again to see a new index generation, or the cache
+    keeps serving answers from before a data update (found in the Part A rollback run)."""
+    state = {"generation": "g1"}
+
+    class Collection:
+        def __init__(self) -> None:
+            self.metadata = {"embed_model": "local-hash-v1", "index_generation": state["generation"]}
+
+        def count(self) -> int:
+            return 3
+
+    class Client:
+        def get_collection(self, name: str) -> Collection:
+            return Collection()
+
+    r = ChromaRetriever(settings_with(), client=Client())
+    assert r.index_generation() == "g1"
+    state["generation"] = "g2"                     # the ingestion Job re-stamps the collection
+    r._info_at -= 60                               # the info cache has expired
+    assert r.index_generation() == "g2"

@@ -1,0 +1,5 @@
+### b6-baseline-after-batch-b: $ bash scripts/run_job.sh k8s/jobs/baseline-job.yaml
+job/baseline started in namespace ragops (15:59:54Z); waiting up to 3600s
+rahbar-eval: MODE=baseline API=http://api:8000 LABEL=live RESULTS=/results
+baseline <- /results/20261128T155509Z-live.json
+job/baseline: complete

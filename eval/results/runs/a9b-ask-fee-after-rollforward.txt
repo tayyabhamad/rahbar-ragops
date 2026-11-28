@@ -1,0 +1,6 @@
+### a9b-ask-fee-after-rollforward: $ bash scripts/ask.sh "What is the tuition fee per credit hour for BS students?" api
+answer: The tuition fee per credit hour for BS students is Rs. 13,500, effective from the Fall 2027 semester.
+answered_from_context: True | cached: True
+citations: [('fee-structure-2027-28.html', 1)]
+retrieved: [('fee-structure', '2027-28', 1, 0.723), ('prospectus-academic-rules', '2026', 1, 0.588), ('prospectus-academic-rules', '2026', 1, 0.576), ('prospectus-academic-rules', '2026', 1, 0.572), ('prospectus-academic-rules', '2026', 1, 0.56)]
+trace_id: d1e391167a3e40a2b95026ca1c6e835b
