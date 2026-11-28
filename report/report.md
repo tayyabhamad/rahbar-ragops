@@ -293,8 +293,7 @@ candidate Deployment and a Job, not shadow traffic.
 | Member | Contribution |
 | --- | --- |
 | Tayyab Hamad | Ran the project and the cluster, reviewed 10 synthetic golden questions, labelled the judge's answers, checked the results and the report |
-| Shayed Zain Ali | Wrote the 8 hand-written golden questions (h01 to h08) and confirmed their answers |
-
+| Shayed Zain Ali | Wrote the 8 hand-written golden questions (h01 to h08), confirmed their answers, and reviewed the report |
 **AI statement.** We used Claude (Anthropic) through Claude Code to write most of the code,
 manifests, scripts and this report's draft. Every number comes from runs on our own minikube
 cluster, committed under `eval/results/` and `traces/`. The hand-written questions, the
