@@ -1,0 +1,110 @@
+# The ingestion Job (A1, A2, F2): the ONLY writer of the vector store.
+#
+#   kubectl apply -f k8s/ingest-job.yaml                         # Batch A (fetched)
+#   bash scripts/run_job.sh k8s/ingest-job.yaml BATCH=batch-b    # any uploaded batch
+#   bash scripts/run_job.sh k8s/ingest-job.yaml INGEST_ARGS="--rollback fee-structure"
+#   bash scripts/run_job.sh k8s/ingest-job.yaml INGEST_ARGS="--delete startup-policy"
+#   bash scripts/run_job.sh k8s/ingest-job.yaml INGEST_ARGS="--reindex-from-lake --release release-v2"
+#
+# initContainer `fetch` (only for BATCH=batch-a and FETCH=true): downloads the public
+# FAST-NUCES documents into /lake/inbox/batch-a (FETCH_ARGS="--prune" keeps files it has;
+# the CronJob adds --force to re-download and detect upstream changes).
+# Container `ingest`: verification (four checks) and the incremental update of every
+# registered collection; reports go to /lake/reports and to this Job's log.
+#
+# Every release ConfigMap is mounted under /releases/<name>/, which is how the Job knows each
+# collection's embedder and chunking without an API token. The lake lock (/lake/.lock)
+# serialises two ingestion pods; the CronJob's concurrencyPolicy: Forbid stops overlap too.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ingest
+  namespace: ragops
+  labels: {app.kubernetes.io/name: ingest, app.kubernetes.io/part-of: rahbar}
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: ingest, app.kubernetes.io/part-of: rahbar}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: ingest
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: fetch
+          image: rahbar-indexer:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: BATCH, value: batch-a}
+            - {name: FETCH, value: "true"}
+            - {name: FETCH_ARGS, value: "--prune"}
+          command:
+            - sh
+            - -c
+            - |
+              if [ "$BATCH" = "batch-a" ] && [ "$FETCH" = "true" ]; then
+                mkdir -p /tmp/fetch /lake/inbox/batch-a
+                cp /app/corpus-src/fetch.py /app/corpus-src/sources.yaml /tmp/fetch/
+                cd /tmp/fetch && python fetch.py $FETCH_ARGS --out /lake/inbox/batch-a
+              else
+                echo "no fetch for batch $BATCH (FETCH=$FETCH)"
+              fi
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 300m, memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: lake, mountPath: /lake}
+            - {name: tmp, mountPath: /tmp}
+      containers:
+        - name: ingest
+          image: rahbar-indexer:dev
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", "exec python -m pipeline.ingest ${INGEST_ARGS:---batch $BATCH}"]
+          envFrom:
+            - configMapRef: {name: rahbar-config}
+            - secretRef: {name: rahbar-secret, optional: true}
+          env:
+            - {name: BATCH, value: batch-a}
+            - {name: INGEST_ARGS, value: ""}
+          # Placeholders until Task 25 measures them (F5); OCR of a scanned PDF is the peak.
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: "1", memory: 1536Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: lake, mountPath: /lake}
+            - {name: tmp, mountPath: /tmp}
+            - {name: release-v1, mountPath: /releases/release-v1, readOnly: true}
+            - {name: release-v2, mountPath: /releases/release-v2, readOnly: true}
+            - {name: release-bad, mountPath: /releases/release-bad, readOnly: true}
+            - {name: release-v3, mountPath: /releases/release-v3, readOnly: true}
+      volumes:
+        - name: lake
+          persistentVolumeClaim: {claimName: lake}
+        - name: tmp
+          emptyDir: {}
+        - name: release-v1
+          configMap: {name: release-v1}
+        - name: release-v2
+          configMap: {name: release-v2}
+        - name: release-bad
+          configMap: {name: release-bad}
+        - name: release-v3
+          configMap: {name: release-v3}

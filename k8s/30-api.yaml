@@ -1,0 +1,101 @@
+# The live api (F1, F3, F4). It reads the vector store and never writes it.
+#
+# The release is part of the pod template: envFrom names `release-v1` (after a promotion,
+# `release-v2`). Promoting a candidate patches that name, which is a rolling update
+# (maxSurge 1, maxUnavailable 0: a new pod passes readiness before an old one stops), and
+# `kubectl rollout undo deployment/api` puts the previous release name back, with its
+# collection and embedding version. envFrom order matters: a key in a later source wins,
+# so the release's CHROMA_COLLECTION/EMBED_MODEL override the shared config.
+#
+# Readiness (A2's /readyz): Chroma reachable, the release's collection non-empty and
+# built with the release's EMBED_MODEL, Redis reachable. Traces: stdout and
+# /traces/<pod>.jsonl. Metrics: /metrics (kubectl port-forward svc/api 8000:8000).
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: ragops
+  labels: {app.kubernetes.io/name: api, app.kubernetes.io/component: api,
+           app.kubernetes.io/part-of: rahbar}
+spec:
+  type: ClusterIP
+  selector: {app.kubernetes.io/name: api}
+  ports:
+    - {name: http, port: 8000, targetPort: http, protocol: TCP}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: ragops
+  labels: {app.kubernetes.io/name: api, app.kubernetes.io/component: api,
+           app.kubernetes.io/part-of: rahbar}
+  annotations:
+    kubernetes.io/change-cause: "release-v1: baseline (bge-m3, chunks 250/40, top_k 5)"
+spec:
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels: {app.kubernetes.io/name: api}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: api, app.kubernetes.io/component: api,
+               app.kubernetes.io/part-of: rahbar}
+    spec:
+      serviceAccountName: api
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 20
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: rahbar-api:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8000, protocol: TCP}
+          envFrom:
+            - configMapRef: {name: rahbar-config}
+            - configMapRef: {name: release-v1}
+            - secretRef: {name: rahbar-secret, optional: true}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          lifecycle:
+            preStop:
+              exec: {command: ["sh", "-c", "sleep 5"]}
+          # Placeholders until Task 25 measures them (F5).
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: traces, mountPath: /traces}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: traces
+          persistentVolumeClaim: {claimName: traces}

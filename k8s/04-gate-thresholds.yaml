@@ -1,0 +1,21 @@
+# Release gate thresholds (C2, F2). Mounted into the eval Jobs at /config/gate.yaml.
+# Edit with `kubectl edit configmap gate-thresholds -n ragops`, then rerun
+# `kubectl apply -f k8s/jobs/gate-job.yaml`: the outcome changes without rebuilding an image.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gate-thresholds
+  namespace: ragops
+  labels: {app.kubernetes.io/part-of: rahbar}
+data:
+  gate.yaml: |
+    # recall@5 may not drop by more than 2 points against the baseline.
+    max_recall5_drop: 0.02
+    # Set from the measured baseline faithfulness minus the judge's run-to-run variation
+    # (eval/results/RUNLOG.md); placeholder until the baseline runs exist.
+    min_faithfulness: 0.80
+    # Set from the measured baseline p95 plus headroom for the hosted model's jitter;
+    # placeholder until the baseline runs exist.
+    max_p95_latency_s: 20.0
+    # Abstention correctness on unanswerable questions may not fall below the baseline.
+    max_abstention_drop: 0.0

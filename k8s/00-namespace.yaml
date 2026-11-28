@@ -1,0 +1,7 @@
+# Everything of RAHBAR-RAGOps lives in one namespace (never `default`).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ragops
+  labels:
+    app.kubernetes.io/part-of: rahbar

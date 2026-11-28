@@ -137,7 +137,9 @@ def fetch(force: bool, out: Path = RAW, prune: bool = False) -> int:
             time.sleep(PAUSE_SECONDS)
 
     index_path.write_text(json.dumps(entries, indent=2), encoding="utf-8")
-    if prune:     # the inbox is the batch's declared content: drop what sources.yaml dropped
+    # The inbox is the batch's declared content: drop what sources.yaml dropped. Never after
+    # a failed download: a document that failed to arrive would be deleted from the index.
+    if prune and not failures:
         keep = {e["file"] for e in entries} | {"_index.json"}
         for path in out.iterdir():
             if path.is_file() and path.name not in keep:

@@ -1,0 +1,20 @@
+# Every long-running object: `kubectl apply -k k8s/`. The Jobs (ingest-job.yaml,
+# eval-job.yaml, eval-job-candidate.yaml, jobs/*.yaml) are applied on their own, when needed.
+# The Secret rahbar-secret is created from the shell (make secret), never from a file.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ragops
+resources:
+  - 00-namespace.yaml
+  - 01-serviceaccounts.yaml
+  - 02-rahbar-config.yaml
+  - 03-releases.yaml
+  - 04-gate-thresholds.yaml
+  - 10-pvcs.yaml
+  - 20-chroma.yaml
+  - 21-redis.yaml
+  - 30-api.yaml
+  - 31-api-candidate.yaml
+  - 40-ingest-cronjob.yaml
+  - 41-toolbox.yaml
+  - 50-networkpolicies.yaml

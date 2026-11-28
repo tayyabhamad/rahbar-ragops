@@ -1,0 +1,104 @@
+# The scheduled re-ingestion (F2): every Monday 03:00 the CronJob re-downloads Batch A
+# (--force) and runs the same ingestion as k8s/ingest-job.yaml. An unchanged corpus
+# embeds 0 chunks; a changed page replaces only its own chunks. concurrencyPolicy: Forbid
+# and the lake lock keep it the single writer even when a manual Job is running.
+#   kubectl create job --from=cronjob/ingest ingest-manual-1 -n ragops   # run it now
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ingest
+  namespace: ragops
+  labels: {app.kubernetes.io/name: ingest, app.kubernetes.io/part-of: rahbar}
+spec:
+  schedule: "0 3 * * 1"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels: {app.kubernetes.io/name: ingest, app.kubernetes.io/part-of: rahbar}
+        spec:
+          restartPolicy: Never
+          serviceAccountName: ingest
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile: {type: RuntimeDefault}
+          initContainers:
+            - name: fetch
+              image: rahbar-indexer:dev
+              imagePullPolicy: IfNotPresent
+              env:
+                - {name: BATCH, value: batch-a}
+                - {name: FETCH, value: "true"}
+                - {name: FETCH_ARGS, value: "--force --prune"}
+              command:
+                - sh
+                - -c
+                - |
+                  if [ "$BATCH" = "batch-a" ] && [ "$FETCH" = "true" ]; then
+                    mkdir -p /tmp/fetch /lake/inbox/batch-a
+                    cp /app/corpus-src/fetch.py /app/corpus-src/sources.yaml /tmp/fetch/
+                    cd /tmp/fetch && python fetch.py $FETCH_ARGS --out /lake/inbox/batch-a
+                  else
+                    echo "no fetch for batch $BATCH (FETCH=$FETCH)"
+                  fi
+              resources:
+                requests: {cpu: 50m, memory: 64Mi}
+                limits: {cpu: 300m, memory: 256Mi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                capabilities: {drop: ["ALL"]}
+              volumeMounts:
+                - {name: lake, mountPath: /lake}
+                - {name: tmp, mountPath: /tmp}
+          containers:
+            - name: ingest
+              image: rahbar-indexer:dev
+              imagePullPolicy: IfNotPresent
+              command: ["sh", "-c", "exec python -m pipeline.ingest ${INGEST_ARGS:---batch $BATCH}"]
+              envFrom:
+                - configMapRef: {name: rahbar-config}
+                - secretRef: {name: rahbar-secret, optional: true}
+              env:
+                - {name: BATCH, value: batch-a}
+                - {name: INGEST_ARGS, value: ""}
+              resources:
+                requests: {cpu: 250m, memory: 512Mi}
+                limits: {cpu: "1", memory: 1536Mi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                capabilities: {drop: ["ALL"]}
+              volumeMounts:
+                - {name: lake, mountPath: /lake}
+                - {name: tmp, mountPath: /tmp}
+                - {name: release-v1, mountPath: /releases/release-v1, readOnly: true}
+                - {name: release-v2, mountPath: /releases/release-v2, readOnly: true}
+                - {name: release-bad, mountPath: /releases/release-bad, readOnly: true}
+                - {name: release-v3, mountPath: /releases/release-v3, readOnly: true}
+          volumes:
+            - name: lake
+              persistentVolumeClaim: {claimName: lake}
+            - name: tmp
+              emptyDir: {}
+            - name: release-v1
+              configMap: {name: release-v1}
+            - name: release-v2
+              configMap: {name: release-v2}
+            - name: release-bad
+              configMap: {name: release-bad}
+            - name: release-v3
+              configMap: {name: release-v3}

@@ -88,6 +88,17 @@ def test_infer_missing_reads_month_year_and_year_in_title(tmp_path: Path) -> Non
     assert meta.date == "2024-03"
 
 
+def test_infer_missing_falls_back_to_a_year_near_the_start(tmp_path: Path) -> None:
+    path = tmp_path / "hostel.md"
+    text = ("# Hostel Rules\n\nThese rules apply to all residents admitted in the 2025 intake "
+            "and later. Visitors leave by nine in the evening.")
+    path.write_text(text, encoding="utf-8")
+
+    meta = infer_missing(load_declared(path, "b", {}), _md_doc(path, text), path.read_bytes())
+
+    assert meta.date == "2025" and "date" in meta.inferred
+
+
 def test_infer_missing_leaves_unknowable_fields_none(tmp_path: Path) -> None:
     path = tmp_path / "transport-notice.md"
     text = ("Buses leave the main gate at seven in the morning and return after the last "

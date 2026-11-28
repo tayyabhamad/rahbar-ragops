@@ -1,0 +1,47 @@
+# Shared configuration for the api, the ingestion Job and the eval Jobs. What makes one
+# release different from another (collection, embedder, chunking, top_k, floor, prompt)
+# is NOT here: it is in the release ConfigMaps (03-release-*.yaml), which the api's pod
+# template names, so `kubectl rollout undo` restores it.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rahbar-config
+  namespace: ragops
+  labels: {app.kubernetes.io/part-of: rahbar}
+data:
+  RETRIEVER: "chroma"
+  LLM_PROVIDER: "hosted"
+  HOSTED_BASE_URL: "https://openrouter.ai/api/v1"
+  LLM_MODEL: "google/gemini-3.1-flash-lite"
+  TEMPERATURE: "0.1"
+  LLM_SEED: "42"
+  LLM_TIMEOUT_SECONDS: "120"
+  # The judge (eval Jobs): a different model family from the generator, so the pipeline's
+  # model never grades its own answers.
+  JUDGE_MODEL: "anthropic/claude-haiku-5.5"
+  CHROMA_HOST: "chroma"
+  CHROMA_PORT: "8000"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  CACHE_THRESHOLD: "0.92"
+  CACHE_TTL_SECONDS: "86400"
+  LOG_LEVEL: "INFO"
+  # Traces (D1, F4): stdout and /traces/<pod>.jsonl on the traces PVC.
+  TRACES_DIR: "/traces"
+  # Ingestion (A1, A2). The verification stage embeds documents with this model for the
+  # near-duplicate check; the collections themselves use each release's own embedder.
+  EMBED_PROVIDER: "hosted"
+  EMBED_MODEL: "baai/bge-m3"
+  LAKE_ROOT: "/lake"
+  RELEASES_ROOT: "/releases"
+  # The release whose collection the very first ingestion registers.
+  LIVE_RELEASE: "release-v1"
+  # Near-duplicate threshold on bge-m3 document vectors. Re-measured in Part A (Task 20):
+  # the highest similarity between two genuinely different Batch A documents must stay
+  # below it, and the planted near-duplicate (B05 vs B02) above it.
+  NEAR_DUP_THRESHOLD: "0.95"
+  OCR_ENABLED: "true"
+  # Fallbacks for the indexer's base settings (each release overrides them).
+  CHROMA_COLLECTION: "rahbar-v1"
+  CHUNK_SIZE: "250"
+  CHUNK_OVERLAP: "40"

@@ -1,0 +1,38 @@
+# Persistent volumes (F1). They outlive every pod, so the lake, the traces and the results
+# survive restarts and re-runs.
+#
+#   lake     data lake: inbox, current, archive, quarantine, deleted, registry, reports
+#   traces   one traces/<pod>.jsonl per api pod (D1, F4)
+#   results  suite results, gate decisions, the baseline (B, C, E)
+#   redis-data  the semantic cache's append-only file
+#
+# ReadWriteOnce is enough on one minikube node: every pod that mounts these runs on the
+# same node. On a multi-node cluster the lake, traces and results would need
+# ReadWriteMany (or the toolbox would have to run where the writer runs).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: lake, namespace: ragops, labels: {app.kubernetes.io/part-of: rahbar}}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources: {requests: {storage: 5Gi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: traces, namespace: ragops, labels: {app.kubernetes.io/part-of: rahbar}}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: results, namespace: ragops, labels: {app.kubernetes.io/part-of: rahbar}}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: redis-data, namespace: ragops, labels: {app.kubernetes.io/name: redis, app.kubernetes.io/part-of: rahbar}}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources: {requests: {storage: 1Gi}}

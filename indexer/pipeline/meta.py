@@ -223,6 +223,19 @@ def _date_from_text(doc: Document | None) -> str | None:
     return _normalise_date(found.group("date")) if found else None
 
 
+_ANY_YEAR = re.compile(r"\b((?:19|20)\d\d)\b")
+
+
+def _year_near_start(doc: Document | None) -> str | None:
+    """Last resort for an undated document: the first year in its opening text. Weaker
+    than a labelled date, so it is only used when nothing else is found (and reported as
+    inferred like every other fallback)."""
+    if doc is None or not doc.pages:
+        return None
+    found = _ANY_YEAR.search(doc.pages[0].text[:1500])
+    return found.group(1) if found else None
+
+
 def _date_from_pdf(info: dict[str, Any]) -> str | None:
     found = _PDF_DATE.match(str(info.get("CreationDate", "")))
     if not found:
@@ -253,7 +266,9 @@ def infer_missing(meta: DocMeta, doc: Document | None, raw: bytes) -> DocMeta:
             inferred.append("version")
 
     if meta.date is None:
-        date = _date_from_text(doc) or (_date_from_pdf(info) if is_pdf else None)
+        date = _date_from_text(doc) or (_date_from_pdf(info) if is_pdf else None) \
+            or (_year_near_start(doc) if meta.version is None and "version" not in updates
+                else None)
         if date:
             updates["date"] = date
             inferred.append("date")

@@ -1,0 +1,63 @@
+# The toolbox: a long-running pod that mounts the lake, traces and results volumes, so an
+# operator can copy batches in and reports out (scripts/upload_batch.sh,
+# scripts/pull_results.sh) and run the trace tools on the full trace log:
+#   kubectl exec -n ragops deploy/toolbox -- python -m tools.trace last
+#   kubectl exec -n ragops deploy/toolbox -- python -m tools.trace show <trace_id>
+#   kubectl exec -n ragops deploy/toolbox -- python -m tools.trace_summary --last 2h
+# It uses the api image (which ships tools/) but runs no server, reaches nothing on the
+# network (default-deny) and holds no credentials.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: toolbox
+  namespace: ragops
+  labels: {app.kubernetes.io/name: toolbox, app.kubernetes.io/part-of: rahbar}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: toolbox}
+  strategy: {type: Recreate}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: toolbox, app.kubernetes.io/part-of: rahbar}
+    spec:
+      serviceAccountName: toolbox
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 2
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: toolbox
+          image: rahbar-api:dev
+          imagePullPolicy: IfNotPresent
+          command: ["sleep", "infinity"]
+          workingDir: /app
+          env:
+            - {name: HOME, value: /tmp}
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: lake, mountPath: /lake}
+            - {name: traces, mountPath: /traces}
+            - {name: results, mountPath: /results}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: lake
+          persistentVolumeClaim: {claimName: lake}
+        - name: traces
+          persistentVolumeClaim: {claimName: traces}
+        - name: results
+          persistentVolumeClaim: {claimName: results}
+        - name: tmp
+          emptyDir: {}

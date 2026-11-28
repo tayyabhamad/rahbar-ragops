@@ -1,0 +1,63 @@
+# Re-apply the release gate to the newest candidate result, without rerunning the suite:
+#   kubectl edit configmap gate-thresholds -n ragops        # change a threshold
+#   kubectl delete job gate -n ragops --ignore-not-found
+#   kubectl apply -f k8s/jobs/gate-job.yaml && kubectl logs -f job/gate -n ragops
+# The ConfigMap is mounted as a file, so the new threshold applies with no image rebuild (F2).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: gate
+  namespace: ragops
+  labels: {app.kubernetes.io/name: eval, app.kubernetes.io/part-of: rahbar}
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: eval, app.kubernetes.io/part-of: rahbar}
+    spec:
+      restartPolicy: Never
+      serviceAccountName: eval
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: eval
+          image: rahbar-eval:dev
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef: {name: rahbar-secret, optional: true}   # LLM_API_KEY for the judge
+          env:
+            - {name: MODE, value: gate}
+            - {name: API_URL, value: "http://api:8000"}
+            - {name: LABEL, value: candidate}
+            - {name: RESULTS_DIR, value: /results}
+            - {name: BASELINE_FILE, value: /results/baseline.json}
+            - {name: THRESHOLDS, value: /config/gate.yaml}
+            - {name: SUITE_ARGS, value: ""}
+            - name: JUDGE_MODEL
+              valueFrom: {configMapKeyRef: {name: rahbar-config, key: JUDGE_MODEL}}
+            - name: HOSTED_BASE_URL
+              valueFrom: {configMapKeyRef: {name: rahbar-config, key: HOSTED_BASE_URL}}
+          # Placeholders until Task 25 measures them (F5).
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: results, mountPath: /results}
+            - {name: gate, mountPath: /config, readOnly: true}
+      volumes:
+        - name: results
+          persistentVolumeClaim: {claimName: results}
+        - name: gate
+          configMap: {name: gate-thresholds}

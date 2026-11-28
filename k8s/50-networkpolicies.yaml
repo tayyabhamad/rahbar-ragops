@@ -1,0 +1,142 @@
+# Default deny, then one allow per path (Calico enforces these on minikube).
+#
+# | From                         | To                         | Port      |
+# | ---------------------------- | -------------------------- | --------- |
+# | every pod                    | kube-dns                   | 53        |
+# | api, api-candidate, ingest   | chroma                     | 8000      |
+# | api, api-candidate           | redis                      | 6379      |
+# | eval Jobs                    | api, api-candidate         | 8000      |
+# | api, api-candidate           | internet (OpenRouter)      | 443       |
+# | ingest                       | internet (fetch, embeddings)| 443, 80  |
+# | eval Jobs                    | internet (the judge)       | 443       |
+#
+# Only the ingestion pods and the api pods can reach Chroma at all, and only the ingestion
+# code writes to it: that, the CronJob's concurrencyPolicy: Forbid and the lake lock are
+# what keep a single writer. The toolbox reaches nothing. kubectl port-forward goes through
+# the kubelet, not the pod network, so it still works for /metrics.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny, namespace: ragops, labels: {app.kubernetes.io/part-of: rahbar}}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-dns-egress, namespace: ragops, labels: {app.kubernetes.io/part-of: rahbar}}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-to-chroma, namespace: ragops, labels: {app.kubernetes.io/part-of: rahbar}}
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: chroma}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/component: api}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: ingest}
+      ports:
+        - {protocol: TCP, port: 8000}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-to-redis, namespace: ragops, labels: {app.kubernetes.io/part-of: rahbar}}
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: redis}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/component: api}
+      ports:
+        - {protocol: TCP, port: 6379}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: allow-to-api, namespace: ragops, labels: {app.kubernetes.io/part-of: rahbar}}
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/component: api}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: eval}
+      ports:
+        - {protocol: TCP, port: 8000}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: api-egress, namespace: ragops, labels: {app.kubernetes.io/part-of: rahbar}}
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/component: api}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: chroma}
+      ports:
+        - {protocol: TCP, port: 8000}
+    - to:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: redis}
+      ports:
+        - {protocol: TCP, port: 6379}
+    - to:
+        - ipBlock: {cidr: 0.0.0.0/0}
+      ports:
+        - {protocol: TCP, port: 443}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: ingest-egress, namespace: ragops, labels: {app.kubernetes.io/part-of: rahbar}}
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: ingest}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: chroma}
+      ports:
+        - {protocol: TCP, port: 8000}
+    - to:
+        - ipBlock: {cidr: 0.0.0.0/0}
+      ports:
+        - {protocol: TCP, port: 443}
+        - {protocol: TCP, port: 80}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: eval-egress, namespace: ragops, labels: {app.kubernetes.io/part-of: rahbar}}
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: eval}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/component: api}
+      ports:
+        - {protocol: TCP, port: 8000}
+    - to:
+        - ipBlock: {cidr: 0.0.0.0/0}
+      ports:
+        - {protocol: TCP, port: 443}
