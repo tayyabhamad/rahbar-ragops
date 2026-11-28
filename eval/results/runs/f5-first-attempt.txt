@@ -1,0 +1,63 @@
+### f5 first attempt (2026-11-28 ~17:01Z): last 60 lines of 'bash scripts/runs/80-part-f-resources.sh' as captured in the terminal; the reindex was incremental (eval/results/lake/ingest-20261128T170150Z.md: rahbar-v3 0 chunks embedded) and the eval Job failed on a judge ReadTimeout
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/eval/suite.py", line 356, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/app/eval/suite.py", line 347, in main
+    results = run_suite(RagClient(args.api), golden, load_jsonl(args.pairs), judge, args.seed,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/eval/suite.py", line 226, in run_suite
+    e2e, per_e2e = e2e_level(client, golden, judge)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/eval/suite.py", line 196, in e2e_level
+    verdict = judge.verdict(q["question"], body.get("answer") or "", contexts)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/eval/judge.py", line 81, in verdict
+    raw = self._call(messages)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/app/eval/judge.py", line 52, in _call
+    response = self.http.post(self.url, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/httpx/_client.py", line 1144, in post
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout: The read operation timed out
+job/eval: failed
+### f5-peaks: $ python3 - eval/results/resources-20261128T170140Z.txt
+samples: eval/results/resources-20261128T170140Z.txt
+workload                           container   peak cpu  peak mem  samples
+api                                api              16m      80Mi      192
+api-candidate                      api               3m      81Mi       96
+chroma                             chroma           31m     142Mi       96
+eval                               eval             12m      27Mi       82
+redis                              redis             8m      11Mi       96
+toolbox                            toolbox           2m       1Mi       96
+
+[exited with code 0]

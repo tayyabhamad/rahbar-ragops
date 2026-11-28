@@ -60,7 +60,7 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 3
             failureThreshold: 3
-          # Measured (F5): peak 8m CPU, 11Mi (k8s/README.md).
+          # Measured (F5): peak 7m CPU, 11Mi (k8s/README.md).
           resources:
             requests: {cpu: 10m, memory: 32Mi}
             limits: {cpu: 200m, memory: 128Mi}

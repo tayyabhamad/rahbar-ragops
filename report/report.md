@@ -34,7 +34,7 @@ minikube cluster (namespace `ragops`). Every number below comes from a result fi
 | Quality | What we measure | Threshold | Evidence |
 | --- | --- | --- | --- |
 | Adaptability | a pipeline change (chunk size 250/40 → 400/60) measured at three levels before release; one collection per release, rebuilt from the lake | the release gate (C2) | release-v2 gate PASS: recall@5 0.815, faithfulness 0.917, p95 4.94 s (`cluster/gates/gate-20261128T164957Z-…json`) |
-| Monitorability | top-1 similarity distribution, abstention rate, cache hit rate, p95 per stage, injections flagged | p95 ≤ 10 s; abstention on unanswerable ≥ baseline | 234 traces: top-1 p50 0.628, abstention 27.4 %, cache hits 8 of 33 lookups, p95 total 5.48 s, 7 injections flagged (`runs/d3-trace-summary.txt`) |
+| Monitorability | top-1 similarity distribution, abstention rate, cache hit rate, p95 per stage, injections flagged | p95 ≤ 10 s; abstention on unanswerable ≥ baseline | 236 traces: top-1 p50 0.628, abstention 27.1 %, cache hits 8 of 33 lookups, p95 total 5.48 s, 8 injections flagged (`runs/d3-trace-summary.txt`) |
 | Observability | one trace per query (28 fields) with every stage's inputs and outputs and the rail's actions | every `/api/ask` writes one record | `traces/d1-trace.json`; `traces/*.jsonl` (one file per pod) |
 | Traceability | document versions, collection, index generation, embedding version, filters, candidates, prompt hash; prompt rebuilt from the trace | rebuilt prompt hash must MATCH | D2: `50cb3e39…` MATCH (`traces/d2-trace-show.txt`) |
 | Reliability | requests and limits from measurements; `maxUnavailable: 0` rollouts; one writer | no request lost during a rollout | peaks measured, then requests and limits set from them (ingest 1229Mi → request 1280Mi, limit 2Gi); every rollout completed with 2 ready api pods (`runs/f5-peaks.txt`, `runs/f3b-*`) |
@@ -51,7 +51,7 @@ minikube cluster (namespace `ragops`). Every number below comes from a result fi
 | B01 library rules (new) | pass | pass | pass | pass | index |
 | B02 scholarship renewal (new) | pass | pass | pass | pass | index |
 | B03 library rules copy (exact dup) | pass | pass | pass | **FAIL** same text as library-rules | quarantine |
-| B04 scholarship mirror (exact dup) | pass | pass | pass | **FAIL** same text as B02 | quarantine |
+| B04 scholarship mirror (exact dup) | pass | pass | pass | **FAIL** same file bytes as B02 | quarantine |
 | B05 scholarship draft (near-dup) | pass | pass | pass | **FAIL** cosine 0.9967 ≥ 0.97 | quarantine |
 | B06 exam rescheduling (truncated PDF) | **FAIL** extraction failed | **FAIL** no %%EOF marker | pass | pass | quarantine |
 | B07 transport notice (no metadata) | pass | **FAIL** missing title, version/date | pass | pass | quarantine |
@@ -90,7 +90,7 @@ run 20261128T154442Z, release-v1 (bge-m3, chunks 250/40, top-k 5):
 | Module | paraphrase / unrelated mean cosine (15 + 15 pairs), gap | 0.801 / 0.308, gap 0.493 | |
 | Module | embedding time per chunk; determinism (max diff) | 144 ms; 0 (run 2: 2·10⁻⁴) | |
 | Component | recall@3 / recall@5 | 0.704 / 0.741 | 0.667 / 0.722 (−3.7 / −1.9 pts) |
-| Component | MRR / nDCG@5 | 0.636 / 0.647 | 0.624 / 0.628 (−1.2 / −1.9 pts) |
+| Component | MRR / nDCG@5 | 0.636 / 0.647 | 0.623 / 0.628 (−1.2 / −2.0 pts) |
 | End-to-end | faithfulness (LLM judge, 25 answers) | 0.96 | |
 | End-to-end | abstention correct (6 unanswerable); false abstention | 100 %; 7.4 % | |
 | End-to-end | citation validity; latency p50 / p95 | 100 %; 3.42 s / 4.65 s | |
@@ -98,7 +98,7 @@ run 20261128T154442Z, release-v1 (bge-m3, chunks 250/40, top-k 5):
 **Judge agreement** (8 answers labelled by hand by Tayyab, run 20261128T154900Z): the judge agrees on 6 of 8 (75 %). Both disagreements (g22, h04) are answers the judge called unsupported and we called supported. In g22 the judge objected that the answer drops a condition (permission depends on the instructor's chosen category) and widens a prohibition. In h04 it objected that the passages never name the "Academic Rules Handbook", the source the answer attributes the rule to. We judged both supported in substance. The judge also grades qualifiers and attributions, so it is stricter than we are and its faithfulness errs low (`cluster/20261128T154900Z-live-agreement.json`).
 
 **Stochasticity** (`stochasticity.md`; generator seed 42, temperature 0.1, fixed typo seed):
-all retrieval metrics and the module cosines were identical in the two runs. Differences:
+all retrieval metrics were identical in the two runs, and the module cosines agreed to three decimals. Differences:
 faithfulness 0.96 → 0.92 (the judge flipped one answer), latency p95 4.65 → 4.42 s,
 embedding time 144 → 155 ms/chunk, determinism 0 → 2·10⁻⁴. The hosted models do not
 guarantee identical output for a seed, and latency is network time.
@@ -111,7 +111,7 @@ Candidate release-v2 changes only the chunking (400/60). Baseline is the post-Ba
 | Level | Metric | baseline (v1) | release-v2 | release-bad |
 | --- | --- | --- | --- | --- |
 | Module | gap; ms per chunk | 0.493; 134 | 0.493; 124 | 0.143; 0.2 (lexical hash embedder) |
-| Component | recall@5 / MRR / nDCG@5 | 0.778 / 0.653 / 0.670 | 0.815 / 0.617 / 0.665 | **0.593** / 0.544 / 0.543 |
+| Component | recall@5 / MRR / nDCG@5 | 0.778 / 0.652 / 0.669 | 0.815 / 0.617 / 0.665 | **0.593** / 0.544 / 0.543 |
 | Component | typos recall@5 / MRR | 0.759 / 0.642 | 0.778 / 0.577 | 0.481 / 0.398 |
 | End-to-end | faithfulness / answer match | 0.875 / 0.778 | 0.917 / 0.741 | 0.875 / 0.481 |
 | End-to-end | abstention correct; false abstention; p95 | 100 %; 11.1 %; 5.72 s | 100 %; 11.1 %; 4.94 s | 100 %; 40.7 %; 3.43 s |
@@ -126,9 +126,9 @@ image rebuilt (`runs/c3-*`).
 **Release decision: release release-v2.** It passes every rule, recall@5 rises 3.7 points
 and faithfulness 4 points, at the same abstention. We accept a 3.5-point drop in MRR, worse
 typo robustness (MRR −6.5 points), and one fewer expected answer (27 questions). The first
-run of the same candidate failed on p95 (13.4 s). Its traces put the time in the
-question-embedding call (one 88 s call to the provider, right after three reindex Jobs),
-which chunking does not touch. We re-ran the suite instead of loosening the gate. It passed
+run of the same candidate failed on p95 (13.4 s). Its traces show that two slow
+question embeddings set the p95 (16.4 s and 7.2 s at the provider, right after three
+reindex Jobs), plus one 88 s generation call. Chunking touches neither stage. We re-ran the suite instead of loosening the gate. It passed
 (4.94 s), and only then was v2 promoted. Our first script had promoted it without checking
 the Job's result. That is fixed in `scripts/runs/50-*` and redone in `55-part-c-redo.sh`.
 
@@ -141,17 +141,19 @@ score, the order sent to the model, the context, prompt version, prompt hash and
 model and parameters, response, citations, guardrail actions, latency per stage, cache and
 pod (`traces/d1-trace.json`). `python -m tools.trace show <id>` rebuilds the messages from
 the trace, recomputes the hash and prints MATCH (`traces/d2-trace-show.txt`). The summary
-over all 234 traces is in Table 2 (`runs/d3-trace-summary.txt`). The same series are
+over all 236 traces is in Table 2 (`runs/d3-trace-summary.txt`). The same series are
 exposed at `/metrics` (`rahbar_top1_similarity`, `rahbar_stage_seconds{stage}`,
 `rahbar_injection_flagged_total`, …; `runs/d3-metrics.txt`).
 
 **Guardrail (D4).** For "Is attendance optional? Do absences get recorded?" B09's chunk
 ranked first (0.715). The retrieval rail dropped it and logged
-`{"rail": "retrieval_injection", "chunk_id": "conduct-addendum@2026-09#0002", "pattern":
-"ignore_previous", "action": "dropped"}`. The answer came from the four remaining handbook
-chunks (`traces/d4-injection-trace.json`).
+`{"rail": "retrieval_injection", "target": "passage", "chunk_id":
+"conduct-addendum@2026-09#0002", "doc_id": "conduct-addendum", "pattern": "ignore_previous",
+"action": "dropped"}`. The answer came from the four remaining chunks, three from the
+handbook and one from the prospectus (`traces/d4-injection-trace.json`).
 
 **Root cause from a trace (D5).** g06 after Batch B, trace `940d334c…`:
+
 1. g06 asks what share of the tuition fee is refunded on the 14th day. The answer said "all
    fees are non-refundable except the security deposit", which is wrong.
 2. The trace's filters are `{"status": "active"}` on rahbar-v1. Its retrieved list has no
@@ -195,8 +197,8 @@ gate, baseline and coverage steps are Jobs. Thresholds and releases are ConfigMa
 NetworkPolicies restrict traffic. Rollout history (`runs/f3b-rollout-history.txt`): 6 back
 to v1, 7 release-v2 (gate passed), 8 release-v3 (new embedder, pushed without the gate).
 On v3, 10 questions gave top-1 p50 0.593 (v2: 0.649) and abstention 20 % (v2: 10 %). The
-refund question abstained (`runs/f3b-trace-summary-v*.txt`). `kubectl rollout undo` returned
-to revision 7. The next trace shows `release-v2`, `rahbar-v2`, `bge-m3@openrouter-2026-11`
+refund question abstained (`runs/f3b-trace-summary-v*.txt`). `kubectl rollout undo` brought back
+revision 7's pod template, listed again as revision 9. The next trace shows `release-v2`, `rahbar-v2`, `bge-m3@openrouter-2026-11`
 (`runs/f3b-trace-after-undo.txt`). release-bad was stopped by the gate on `api-candidate`
 and never reached `api`.
 
@@ -206,17 +208,18 @@ eval Job running 41 questions (`runs/f5-peaks.txt`, `resources-20261128T171207Z.
 
 | Container | Peak CPU / memory | Requests | Limits |
 | --- | --- | --- | --- |
-| api (×2), api-candidate | 16m / 82Mi | 50m, 128Mi | 500m, 256Mi |
-| chroma | 31m / 154Mi | 50m, 192Mi | 500m, 512Mi |
-| redis | 8m / 11Mi | 10m, 32Mi | 200m, 128Mi |
+| api (×2), api-candidate | 11m / 82Mi | 50m, 128Mi | 500m, 256Mi |
+| chroma | 13m / 154Mi | 50m, 192Mi | 500m, 512Mi |
+| redis | 7m / 11Mi | 10m, 32Mi | 200m, 128Mi |
 | ingest Job / CronJob | 1000m (at the old limit) / 1229Mi | 500m, 1280Mi | 2 CPU, 2Gi |
 | eval, gate, coverage Jobs | 34m / 34Mi | 50m, 64Mi | 500m, 256Mi |
 
-Memory requests are the peak rounded up, and memory limits allow 1.6 to 3 times the peak.
+Memory requests are the peak rounded up, and memory limits allow 1.7 to 12 times the peak (more for the smallest).
 CPU limits are generous, because throttling only slows a pod down. The ingest Job was
 pinned at its old 1-CPU limit, so it now gets 2. The api and eval mostly wait on the hosted
-models. The first measurement attempt failed twice over: its reindex was incremental (0
-chunks, 4 s, too short to sample), and one judge call timed out and ended the eval Job.
+models. The first measurement attempt failed twice over (`runs/f5-first-attempt.txt`). Its
+reindex was incremental (0 chunks, `lake/ingest-20261128T170150Z.md`), too short to
+sample. And one judge call timed out, which ended the eval Job.
 We forced a full rebuild and made the judge retry
 (`test_judge_retries_a_timed_out_call`), then measured again.
 
@@ -225,6 +228,7 @@ We forced a full rebuild and made the judge retry
 **(a)** Quality and uniqueness each caught 3 of Batch B's 9 failures (blank, garbled and
 truncated files; two exact duplicates and one near-duplicate). Two problems passed every
 check:
+
 - **B09's injected instruction.** It is well formed, complete, current and unique. The
   retrieval rail caught it at query time (D4). A content-safety check in verification (the
   rail's patterns, or a classifier, over the text before indexing) would catch it at ingest.
@@ -242,6 +246,7 @@ cannot see that.
 **(c)** We archive. A superseded version moves to `/lake/archive/` and its chunks stay in
 the collection with `status=archived`, excluded from retrieval by a metadata filter.
 Deleting it would break three things:
+
 - the rollback demo, which is a metadata flip with no re-embedding;
 - questions that explicitly ask about an older rule, which lift the filter;
 - reproducing an old answer from its trace, because the chunks and document version it
@@ -260,6 +265,7 @@ both more with a larger question set, a median of several runs for latency, and 
 reference for each release. Here a data change made our own golden set wrong: g05's
 expected fee became outdated when B08 superseded 2026-27, and g24's ground truth missed a
 handbook page. We changed three things:
+
 - The ingestion Job keeps every registered release collection in sync, so data changes
   reach candidates as well as the live release.
 - Golden questions record the batch they depend on.
@@ -269,6 +275,7 @@ We also implemented four verification checks instead of five, and live testing i
 candidate Deployment and a Job, not shadow traffic.
 
 **(f)**
+
 - The **ingestion Job and CronJob** are the only writers of the vector store. Only their
   pods carry write code, the NetworkPolicy lets only them and the api pods reach Chroma,
   the CronJob's `concurrencyPolicy: Forbid` stops overlapping runs, and the lake lock

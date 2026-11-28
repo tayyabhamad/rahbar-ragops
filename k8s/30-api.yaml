@@ -82,7 +82,7 @@ spec:
           lifecycle:
             preStop:
               exec: {command: ["sh", "-c", "sleep 5"]}
-          # Measured (F5): peak 16m CPU, 82Mi per pod under the eval suite (k8s/README.md).
+          # Measured (F5): peak 11m CPU, 82Mi per pod under the eval suite (k8s/README.md).
           resources:
             requests: {cpu: 50m, memory: 128Mi}
             limits: {cpu: 500m, memory: 256Mi}
