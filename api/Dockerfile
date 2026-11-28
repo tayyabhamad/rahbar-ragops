@@ -16,6 +16,8 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app/ ./app/
+# Operator tools (D2 trace show, D3 trace summary): kubectl exec deploy/api -- python -m tools.trace
+COPY tools/ ./tools/
 
 # Non-root, fixed uid so the pod securityContext (runAsUser: 10001) matches the image.
 RUN groupadd --gid 10001 app \
