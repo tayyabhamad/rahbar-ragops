@@ -49,7 +49,13 @@ class Judge:
         body = {"model": self.model, "messages": messages, "temperature": 0, "seed": self.seed,
                 "response_format": {"type": "json_object"}}
         for attempt in range(1, 5):
-            response = self.http.post(self.url, json=body)
+            try:
+                response = self.http.post(self.url, json=body)
+            except httpx.TransportError:      # a timeout or dropped connection: retry
+                if attempt == 4:
+                    raise
+                time.sleep(min(2.0 * 2 ** attempt, 30.0))
+                continue
             if (response.status_code == 429 or response.status_code >= 500) and attempt < 4:
                 time.sleep(min(2.0 * 2 ** attempt, 30.0))
                 continue

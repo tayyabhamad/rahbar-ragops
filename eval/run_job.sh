@@ -5,8 +5,9 @@
 #                    $RESULTS_DIR, then apply the release gate against $BASELINE_FILE with
 #                    the thresholds mounted from the ConfigMap; exit 1 when the gate fails
 #   MODE=suite       the suite only
-#   MODE=gate        the gate only, on the newest $LABEL result (a ConfigMap edit shows up
-#                    here without rebuilding the image or rerunning the suite)
+#   MODE=gate        the gate only, on the newest $LABEL result or on the result file
+#                    named by $CANDIDATE (a ConfigMap edit shows up here without
+#                    rebuilding the image or rerunning the suite)
 #   MODE=baseline    copy the newest $LABEL result to $BASELINE_FILE
 #   MODE=coverage    live-query coverage, threshold from the baseline's module level
 set -u
@@ -18,9 +19,10 @@ BASELINE=${BASELINE_FILE:-$RESULTS/baseline.json}
 THRESHOLDS=${THRESHOLDS:-/config/gate.yaml}
 SUITE_ARGS=${SUITE_ARGS:-}
 COVERAGE_ARGS=${COVERAGE_ARGS:-}
+CANDIDATE=${CANDIDATE:-latest:$LABEL}
 
 gate() {
-  python gate.py --baseline "$BASELINE" --candidate "latest:$LABEL" \
+  python gate.py --baseline "$BASELINE" --candidate "$CANDIDATE" \
     --results-dir "$RESULTS" --thresholds "$THRESHOLDS" --out "$RESULTS/gates"
 }
 

@@ -155,3 +155,23 @@ def test_judge_parses_openai_style_json() -> None:
                   transport=httpx.MockTransport(judge_handler))
     verdict = judge.verdict("q?", "The fee is 99.", ["The fee is 12,000."])
     assert verdict["supported"] is False and verdict["unsupported_claims"] == ["made up fee"]
+
+
+def test_judge_retries_a_timed_out_call(monkeypatch: pytest.MonkeyPatch) -> None:
+    # One slow reply from the provider used to end the whole suite run (F5 eval Job).
+    import judge as judge_module
+
+    monkeypatch.setattr(judge_module.time, "sleep", lambda _s: None)
+    calls = {"n": 0}
+
+    def flaky_handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise httpx.ReadTimeout("The read operation timed out", request=request)
+        content = json.dumps({"supported": True, "unsupported_claims": []})
+        return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+
+    judge = Judge("https://judge.example/v1", "k", "judge-model",
+                  transport=httpx.MockTransport(flaky_handler))
+    verdict = judge.verdict("q?", "The fee is 12,000.", ["The fee is 12,000."])
+    assert verdict["supported"] is True and calls["n"] == 2
