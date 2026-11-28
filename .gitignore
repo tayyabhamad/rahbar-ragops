@@ -36,3 +36,8 @@ traces/_scratch/
 
 # show_pages.py cache of extracted pages
 eval/.page-cache/
+
+# report build outputs (the final report.pdf is added on purpose at the end)
+report/*.html
+report/report-body.pdf
+report/report.pdf
