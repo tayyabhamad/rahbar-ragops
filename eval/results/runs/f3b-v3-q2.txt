@@ -1,0 +1,6 @@
+### f3b-v3-q2: $ bash scripts/ask.sh "How many grade points is a B+ worth in a BS program?" api
+answer: In a BS program, a B+ grade is worth 3.33 grade points.
+answered_from_context: True | cached: False
+citations: [('grading-page.html', 1), ('prospectus-2026-academic-rules-and-regulations.pdf', 1)]
+retrieved: [('grading-page', '2026', 1, 0.625), ('prospectus-academic-rules', '2026', 1, 0.594), ('academic-rules', '2026-06', 12, 0.571), ('academic-rules', '2026-06', 13, 0.554), ('prospectus-academic-rules', '2026', 1, 0.538)]
+trace_id: dda18318cb034dd6968b8ed59b3c930d

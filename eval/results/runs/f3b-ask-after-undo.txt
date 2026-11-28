@@ -1,0 +1,6 @@
+### f3b-ask-after-undo: $ bash scripts/ask.sh "After how many consecutive semesters below the minimum CGPA is a student's admission closed?" api
+answer: For undergraduate students, if the CGPA remains below the acceptable threshold of 2.00 for three consecutive semesters, the warning count becomes three and the student's admission at the University is automatically closed.
+answered_from_context: True | cached: False
+citations: [('academic-rules-handbook-jun-2026.pdf', 17), ('academic-rules-handbook-jun-2026.pdf', 25)]
+retrieved: [('grading-page', '2026', 1, 0.713), ('academic-rules', '2026-06', 17, 0.689), ('academic-rules', '2026-06', 25, 0.668), ('prospectus-academic-rules', '2026', 2, 0.651), ('academic-rules', '2026-06', 24, 0.624)]
+trace_id: 1823e776e31b49ddb030d884730dab27

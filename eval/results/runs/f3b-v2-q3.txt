@@ -1,0 +1,6 @@
+### f3b-v2-q3: $ bash scripts/ask.sh "If I leave on the 14th day after classes start, what percentage of the tuition fee is refunded?" api
+answer: All fees are non-refundable, with the exception of the security deposit.
+answered_from_context: True | cached: False
+citations: [('student-handbook-jun-2026.pdf', 19)]
+retrieved: [('fee-structure', '2027-28', 1, 0.619), ('academic-rules', '2026-06', 29, 0.587), ('library-rules', '2026-01', 1, 0.582), ('academic-rules', '2026-06', 7, 0.577), ('student-handbook', '2026-06', 19, 0.569)]
+trace_id: bec823f06ce54d30804c3ffa5af3c58f

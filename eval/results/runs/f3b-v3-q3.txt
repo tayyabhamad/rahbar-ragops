@@ -1,0 +1,6 @@
+### f3b-v3-q3: $ bash scripts/ask.sh "If I leave on the 14th day after classes start, what percentage of the tuition fee is refunded?" api
+answer: The documents provided do not cover the question regarding the percentage of tuition fee refunded if a student leaves on the 14th day after classes start.
+answered_from_context: False | cached: False
+citations: []
+retrieved: [('fee-structure', '2027-28', 1, 0.494), ('prospectus-academic-rules', '2026', 3, 0.424), ('academic-rules', '2026-06', 29, 0.413), ('prospectus-academic-rules', '2026', 3, 0.412), ('prospectus-academic-rules', '2026', 3, 0.406)]
+trace_id: 11ca9d79430a44ca94c8a2475a06b080

@@ -1,0 +1,51 @@
+{
+  "ts": "20261128T164957Z",
+  "passed": true,
+  "candidate": "20261128T164517Z-candidate.json",
+  "baseline": "baseline.json",
+  "thresholds": {
+    "max_recall5_drop": 0.02,
+    "min_faithfulness": 0.8,
+    "max_p95_latency_s": 10.0,
+    "max_abstention_drop": 0.0
+  },
+  "rules": [
+    {
+      "rule": "recall@5",
+      "baseline": 0.7777777777777778,
+      "candidate": 0.8148148148148148,
+      "limit": ">= baseline - 0.02 = 0.7578",
+      "passed": true
+    },
+    {
+      "rule": "faithfulness",
+      "baseline": 0.875,
+      "candidate": 0.9166666666666666,
+      "limit": ">= 0.8",
+      "passed": true
+    },
+    {
+      "rule": "latency_p95_s",
+      "baseline": 5.7238635278001295,
+      "candidate": 4.936249360400325,
+      "limit": "<= 10.0",
+      "passed": true
+    },
+    {
+      "rule": "abstention_correct",
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "limit": ">= baseline - 0.0",
+      "passed": true
+    }
+  ],
+  "candidate_info": {
+    "release": "release-v2",
+    "collection": "rahbar-v2",
+    "embed_model": "baai/bge-m3",
+    "embed_version": "bge-m3@openrouter-2026-11",
+    "index_generation": "20261128T162357Z",
+    "llm_model": "google/gemini-3.1-flash-lite",
+    "prompt_version": "p1"
+  }
+}

@@ -1,0 +1,23 @@
+### f3b-trace-summary-v3: $ kubectl exec -n ragops deploy/toolbox -- python -m tools.trace_summary --since 2026-11-28T16:50:08Z --release release-v3
+traces in window                      10
+window                                2026-11-28T16:50:59+00:00 .. 2026-11-28T16:51:26+00:00
+top-1 similarity min/p25/p50/p75/max  0.494 / 0.553 / 0.593 / 0.656 / 0.773
+abstention rate                       20.0%
+cache hit rate                        33.3% (3/9 lookups, 1 bypass)
+injection attempts flagged            {"total": 1, "passage": 1}
+requests by release                   {"release-v3": 10}
+p95 latency by stage (ms):
+  cache             4.5
+  embed          1604.5
+  generate       3415.8
+  rail              0.6
+  retrieve         14.9
+  rewrite           0.0
+  total          4181.1
+  validate          0.1
+top-1 similarity histogram:
+  0.45-0.50  # 1
+  0.55-0.60  ### 3
+  0.60-0.65  # 1
+  0.65-0.70  # 1
+  0.75-0.80  # 1

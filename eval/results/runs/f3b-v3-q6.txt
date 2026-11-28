@@ -1,0 +1,6 @@
+### f3b-v3-q6: $ bash scripts/ask.sh "How much is the one-time admission fee?" api
+answer: The one-time admission fee is Rs. 30,000.
+answered_from_context: True | cached: False
+citations: [('fee-structure-2027-28.html', 1)]
+retrieved: [('fee-structure', '2027-28', 1, 0.686), ('fee-structure', '2027-28', 1, 0.4), ('fee-structure', '2027-28', 1, 0.384), ('student-handbook', '2026-06', 18, 0.363), ('student-handbook', '2026-06', 19, 0.357)]
+trace_id: 15cd57cbbe3c4296af8863c24abadddb

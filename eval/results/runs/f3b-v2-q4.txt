@@ -1,0 +1,6 @@
+### f3b-v2-q4: $ bash scripts/ask.sh "What is the maximum time allowed to complete a bachelor's degree?" api
+answer: The maximum time allowed to complete a Bachelor's degree is 6 years. This period may be extended for one additional year with the approval of Statutory Bodies.
+answered_from_context: True | cached: False
+citations: [('prospectus-2026-academic-rules-and-regulations.pdf', 5), ('academic-rules-handbook-jun-2026.pdf', 10)]
+retrieved: [('prospectus-academic-rules', '2026', 5, 0.736), ('academic-rules', '2026-06', 10, 0.691), ('academic-rules', '2026-06', 11, 0.659), ('student-handbook', '2026-06', 20, 0.591), ('prospectus-academic-rules', '2026', 1, 0.568)]
+trace_id: d7938e7f544c45c986820f677aa56bbb

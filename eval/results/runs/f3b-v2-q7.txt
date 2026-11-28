@@ -1,0 +1,6 @@
+### f3b-v2-q7: $ bash scripts/ask.sh "What is the paper rechecking fee per course?" api
+answer: The documents provided do not specify the exact monetary amount for the final exam rechecking fee; they only state that an application must be submitted on a prescribed form along with the required rechecking fee.
+answered_from_context: False | cached: False
+citations: []
+retrieved: [('academic-rules', '2026-06', 27, 0.633), ('fee-structure', '2027-28', 1, 0.591), ('library-rules', '2026-01', 1, 0.581), ('fee-structure', '2027-28', 1, 0.573), ('academic-rules', '2026-06', 9, 0.564)]
+trace_id: 86d98aa877d847ed8beb469e8192d39d

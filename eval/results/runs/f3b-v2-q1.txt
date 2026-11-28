@@ -1,0 +1,6 @@
+### f3b-v2-q1: $ bash scripts/ask.sh "What minimum CGPA does an undergraduate need to avoid academic warning?" api
+answer: For undergraduate (BS/BBA) programs, the minimum CGPA required to avoid an academic warning is 2.00.
+answered_from_context: True | cached: True
+citations: [('grading-page.html', 1), ('prospectus-2026-academic-rules-and-regulations.pdf', 2), ('academic-rules-handbook-jun-2026.pdf', 24)]
+retrieved: [('grading-page', '2026', 1, 0.742), ('prospectus-academic-rules', '2026', 2, 0.72), ('academic-rules', '2026-06', 24, 0.689), ('academic-rules', '2026-06', 25, 0.67), ('grading-page', '2026', 1, 0.596)]
+trace_id: 22cb8040446643aba023eeb73a7a1855

@@ -1,0 +1,6 @@
+### f3b-v2-q8: $ bash scripts/ask.sh "Is smoking allowed on campus?" api
+answer: Smoking is strictly prohibited on all campuses. Anyone found smoking must pay a fine, and repeated cases may be liable for disciplinary action.
+answered_from_context: True | cached: False
+citations: [('student-handbook-jun-2026.pdf', 10)]
+retrieved: [('student-handbook', '2026-06', 10, 0.639), ('student-handbook', '2026-06', 10, 0.631), ('student-handbook', '2026-06', 11, 0.604), ('student-handbook', '2026-06', 11, 0.577), ('student-handbook', '2026-06', 9, 0.555)]
+trace_id: b8c99e5441e24fcb9edfbb0b4f1e08c6

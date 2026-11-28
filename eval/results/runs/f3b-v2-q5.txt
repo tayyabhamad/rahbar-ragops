@@ -1,0 +1,6 @@
+### f3b-v2-q5: $ bash scripts/ask.sh "What is the deadline to withdraw from a course?" api
+answer: The deadline to withdraw from a course is the last day of the makeup week of every semester.
+answered_from_context: True | cached: False
+citations: [('academic-rules-handbook-jun-2026.pdf', 23)]
+retrieved: [('academic-rules', '2026-06', 29, 0.654), ('prospectus-academic-rules', '2026', 2, 0.651), ('academic-rules', '2026-06', 23, 0.626), ('academic-rules', '2026-06', 22, 0.612), ('academic-rules', '2026-06', 9, 0.603)]
+trace_id: c68c246837ff4994a6050ad123b4d39a
