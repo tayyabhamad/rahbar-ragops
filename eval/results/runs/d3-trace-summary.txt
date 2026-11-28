@@ -1,0 +1,33 @@
+### d3-trace-summary: $ kubectl exec -n ragops deploy/toolbox -- python -m tools.trace_summary --dir /traces --out /results/d3-trace-summary.json
+traces in window                      236
+window                                2026-11-28T15:45:55+00:00 .. 2026-11-28T16:54:00+00:00
+top-1 similarity min/p25/p50/p75/max  0.131 / 0.556 / 0.628 / 0.685 / 0.781
+abstention rate                       27.1%
+cache hit rate                        24.2% (8/33 lookups, 203 bypass)
+injection attempts flagged            {"total": 8, "passage": 8}
+requests by release                   {"release-bad": 33, "release-v1": 104, "release-v2": 83, "release-v3": 16}
+p95 latency by stage (ms):
+  cache             4.5
+  embed          2163.4
+  generate       3799.8
+  rail              0.8
+  retrieve         13.7
+  rewrite           0.1
+  total          5479.9
+  validate          0.1
+top-1 similarity histogram:
+  0.10-0.15  ## 2
+  0.15-0.20  ## 2
+  0.20-0.25  ####### 7
+  0.25-0.30  ########### 11
+  0.30-0.35  #### 4
+  0.35-0.40  ### 3
+  0.40-0.45  # 1
+  0.45-0.50  ######## 8
+  0.50-0.55  ############## 14
+  0.55-0.60  ####################### 23
+  0.60-0.65  ############################################################### 63
+  0.65-0.70  ############################################## 46
+  0.70-0.75  ##################################### 37
+  0.75-0.80  ####### 7
+written: /results/d3-trace-summary.json

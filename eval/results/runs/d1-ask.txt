@@ -1,0 +1,6 @@
+### d1-ask: $ bash scripts/ask.sh "What is the minimum attendance requirement for graduate programs?" api
+answer: The minimum attendance requirement for graduate and post-graduate degree programs is 75%.
+answered_from_context: True | cached: False
+citations: [('prospectus-2026-academic-rules-and-regulations.pdf', 1)]
+retrieved: [('academic-rules', '2026-06', 10, 0.662), ('academic-rules', '2026-06', 11, 0.652), ('prospectus-academic-rules', '2026', 1, 0.63), ('prospectus-academic-rules', '2026', 1, 0.604), ('prospectus-academic-rules', '2026', 2, 0.559)]
+trace_id: 2a139c2aab7244fc9b147e39f4eecd18

@@ -3,8 +3,10 @@
 # the trace summary over the whole log (D3), the injection rail on Batch B's B09 (D4).
 source "$(dirname "$0")/lib.sh"
 mkdir -p traces
+# Every ask here skips the answer cache: a cache hit has no retrieval and no prompt to show.
+export NO_CACHE=1
 
-ask d1-ask "What minimum CGPA does an undergraduate need to avoid academic warning?"
+ask d1-ask "What is the minimum attendance requirement for graduate programs?"
 tid=$(last_trace_id d1-ask)
 trace_json "$tid" | python3 -m json.tool > traces/d1-trace.json
 run d2-trace-show kubectl exec -n "$NS" deploy/toolbox -- python -m tools.trace show "$tid"
