@@ -1,5 +1,5 @@
 """Unit tests for the pure pipeline stages: extract (Markdown and HTML), clean and
-chunk. No Chroma, no model, no network. The fixture corpus in eval/fixtures is
+chunk. No Chroma, no model, no network. The fixture corpus in tests/fixtures is
 the input, so these tests also pin what the CI e2e job indexes."""
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pipeline.models import Document, Page
 from pipeline.store import store
 from pipeline.tokens import count_tokens, tail_tokens
 
-FIXTURES = Path(__file__).resolve().parents[2] / "eval" / "fixtures"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 
 # ---------------------------------------------------------------- extract

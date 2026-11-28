@@ -27,5 +27,8 @@ htmlcov/
 *.log
 .DS_Store
 
-# Local scratch overlays (never committed)
-k8s/overlays/_scratch-*/
+# Local scratch (never committed)
+eval/results/_scratch/
+traces/_scratch/
+# Plan-execution workspace (superpowers ledger)
+.superpowers/
