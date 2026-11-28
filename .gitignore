@@ -32,3 +32,6 @@ eval/results/_scratch/
 traces/_scratch/
 # Plan-execution workspace (superpowers ledger)
 .superpowers/
+
+# show_pages.py cache of extracted pages
+eval/.page-cache/

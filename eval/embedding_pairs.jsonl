@@ -1,0 +1,30 @@
+{"id": "p01", "kind": "paraphrase", "a": "What attendance is required in lectures?", "b": "How many classes must I attend to be allowed in the exam?", "author": "synthetic"}
+{"id": "p02", "kind": "paraphrase", "a": "What CGPA puts a student on academic warning?", "b": "Below which grade average does the university issue a warning?", "author": "synthetic"}
+{"id": "p03", "kind": "paraphrase", "a": "How much is the tuition fee per credit hour?", "b": "What does one credit hour cost in fees?", "author": "synthetic"}
+{"id": "p04", "kind": "paraphrase", "a": "When is the last date to withdraw from a course?", "b": "Until when can I drop a subject this semester?", "author": "synthetic"}
+{"id": "p05", "kind": "paraphrase", "a": "Can I freeze my semester?", "b": "Is it possible to pause my studies for a term?", "author": "synthetic"}
+{"id": "p06", "kind": "paraphrase", "a": "How many grade points is a B+?", "b": "What is the point value of a B plus grade?", "author": "synthetic"}
+{"id": "p07", "kind": "paraphrase", "a": "Is the admission fee refundable?", "b": "Do I get my admission fee back if I leave?", "author": "synthetic"}
+{"id": "p08", "kind": "paraphrase", "a": "What is the maximum duration of a bachelor's degree?", "b": "How many years can I take to finish my BS at most?", "author": "synthetic"}
+{"id": "p09", "kind": "paraphrase", "a": "Can I use ChatGPT for my assignments?", "b": "Are AI chatbots allowed when doing coursework?", "author": "synthetic"}
+{"id": "p10", "kind": "paraphrase", "a": "How long is the summer semester?", "b": "How many weeks does the summer term last?", "author": "synthetic"}
+{"id": "p11", "kind": "paraphrase", "a": "What is the fee for rechecking an exam paper?", "b": "How much do I pay to get my final paper re-checked?", "author": "synthetic"}
+{"id": "p12", "kind": "paraphrase", "a": "Is smoking allowed on campus?", "b": "Can students smoke inside the university?", "author": "synthetic"}
+{"id": "p13", "kind": "paraphrase", "a": "What happens if I am caught cheating in an exam?", "b": "What is the punishment for using unfair means during a test?", "author": "synthetic"}
+{"id": "p14", "kind": "paraphrase", "a": "How many library books can I borrow?", "b": "What is the limit on books I can check out from the library?", "author": "synthetic"}
+{"id": "p15", "kind": "paraphrase", "a": "How is a repeated course counted in the CGPA?", "b": "Which grade is used in my CGPA when I retake a course?", "author": "synthetic"}
+{"id": "u01", "kind": "unrelated", "a": "What attendance is required in lectures?", "b": "The recipe needs two cups of flour and a pinch of salt.", "author": "synthetic"}
+{"id": "u02", "kind": "unrelated", "a": "What CGPA puts a student on academic warning?", "b": "The football match was postponed because of heavy rain.", "author": "synthetic"}
+{"id": "u03", "kind": "unrelated", "a": "How much is the tuition fee per credit hour?", "b": "Penguins live mostly in the southern hemisphere.", "author": "synthetic"}
+{"id": "u04", "kind": "unrelated", "a": "When is the last date to withdraw from a course?", "b": "My phone battery drains quickly when the screen is bright.", "author": "synthetic"}
+{"id": "u05", "kind": "unrelated", "a": "Can I freeze my semester?", "b": "The museum opens at nine and closes at five on weekdays.", "author": "synthetic"}
+{"id": "u06", "kind": "unrelated", "a": "How many grade points is a B+?", "b": "She painted the fence blue last summer.", "author": "synthetic"}
+{"id": "u07", "kind": "unrelated", "a": "Is the admission fee refundable?", "b": "Volcanoes form where tectonic plates meet.", "author": "synthetic"}
+{"id": "u08", "kind": "unrelated", "a": "What is the maximum duration of a bachelor's degree?", "b": "Add the onions and fry them until golden brown.", "author": "synthetic"}
+{"id": "u09", "kind": "unrelated", "a": "Can I use ChatGPT for my assignments?", "b": "The river floods the valley every spring.", "author": "synthetic"}
+{"id": "u10", "kind": "unrelated", "a": "How long is the summer semester?", "b": "Which team won the cricket world cup in 1992?", "author": "synthetic"}
+{"id": "u11", "kind": "unrelated", "a": "What is the fee for rechecking an exam paper?", "b": "Cats sleep for up to sixteen hours a day.", "author": "synthetic"}
+{"id": "u12", "kind": "unrelated", "a": "Is smoking allowed on campus?", "b": "The train to Lahore leaves from platform three.", "author": "synthetic"}
+{"id": "u13", "kind": "unrelated", "a": "What happens if I am caught cheating in an exam?", "b": "Tomatoes grow best in full sunlight.", "author": "synthetic"}
+{"id": "u14", "kind": "unrelated", "a": "How many library books can I borrow?", "b": "The stock market closed higher on Friday.", "author": "synthetic"}
+{"id": "u15", "kind": "unrelated", "a": "How is a repeated course counted in the CGPA?", "b": "Mount Everest is the highest mountain above sea level.", "author": "synthetic"}
