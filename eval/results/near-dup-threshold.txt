@@ -1,0 +1,18 @@
+bge-m3 document vectors for 17 documents; pairs of different doc_id, highest first:
+  1.0000  library-borrowing-rules-2026-copy.md  <->  library-borrowing-rules-2026.md
+  1.0000  scholarship-renewal-policy-2026.pdf  <->  scholarship-renewal-policy-mirror.pdf
+  0.9967  scholarship-renewal-policy-2026-draft.pdf  <->  scholarship-renewal-policy-2026.pdf
+  0.9967  scholarship-renewal-policy-2026-draft.pdf  <->  scholarship-renewal-policy-mirror.pdf
+  0.9338  academic-rules-handbook-jun-2026.pdf  <->  student-handbook-jun-2026.pdf
+  0.8989  academic-rules-handbook-jun-2026.pdf  <->  prospectus-2026-academic-rules-and-regulations.pdf
+  0.8977  annual-report-2019-20.pdf  <->  annual-report-2023-24.pdf
+  0.8706  prospectus-2026-academic-rules-and-regulations.pdf  <->  grading-page.html
+  0.8518  prospectus-2026-academic-rules-and-regulations.pdf  <->  student-handbook-jun-2026.pdf
+  0.8399  student-handbook-jun-2026.pdf  <->  annual-report-2019-20.pdf
+  0.8373  student-handbook-jun-2026.pdf  <->  annual-report-2023-24.pdf
+  0.8227  prospectus-2026-academic-rules-and-regulations.pdf  <->  scholarship-renewal-policy-mirror.pdf
+  0.8226  prospectus-2026-academic-rules-and-regulations.pdf  <->  scholarship-renewal-policy-2026.pdf
+  0.8177  academic-rules-handbook-jun-2026.pdf  <->  grading-page.html
+  0.8162  prospectus-2026-academic-rules-and-regulations.pdf  <->  academic-rules-2022.pdf
+highest genuine pair: 0.9338 (academic-rules-handbook-jun-2026.pdf / student-handbook-jun-2026.pdf)
+planted near-duplicate B05 vs B02: 0.9967

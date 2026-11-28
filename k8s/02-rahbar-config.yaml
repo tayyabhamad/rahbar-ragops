@@ -36,10 +36,11 @@ data:
   RELEASES_ROOT: "/releases"
   # The release whose collection the very first ingestion registers.
   LIVE_RELEASE: "release-v1"
-  # Near-duplicate threshold on bge-m3 document vectors. Re-measured in Part A (Task 20):
-  # the highest similarity between two genuinely different Batch A documents must stay
-  # below it, and the planted near-duplicate (B05 vs B02) above it.
-  NEAR_DUP_THRESHOLD: "0.95"
+  # Near-duplicate threshold on bge-m3 document vectors, measured by
+  # scripts/measure_near_dup.py (eval/results/near-dup-threshold.txt): the highest pair of
+  # genuinely different documents is 0.934 (2026 academic rules vs student handbook), the
+  # planted near-duplicate (B05 vs B02) is 0.997; 0.97 leaves ~0.03 on either side.
+  NEAR_DUP_THRESHOLD: "0.97"
   OCR_ENABLED: "true"
   # Fallbacks for the indexer's base settings (each release overrides them).
   CHROMA_COLLECTION: "rahbar-v1"
