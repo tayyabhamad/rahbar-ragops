@@ -74,9 +74,10 @@ spec:
               env:
                 - {name: BATCH, value: batch-a}
                 - {name: INGEST_ARGS, value: ""}
+              # Measured (F5), as k8s/ingest-job.yaml: peak 1229Mi, CPU-bound at 1 core.
               resources:
-                requests: {cpu: 250m, memory: 512Mi}
-                limits: {cpu: "1", memory: 1536Mi}
+                requests: {cpu: 500m, memory: 1280Mi}
+                limits: {cpu: "2", memory: 2Gi}
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true

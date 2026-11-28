@@ -1,12 +1,15 @@
-# Screenshots for the appendix (the group takes these)
+# Screenshots for the appendix
 
 The brief: "Each screenshot shows the command you ran and its output, in the terminal, with
 nothing cropped. Label it with the part and item. Screenshots must come from your own
 cluster and your own runs."
 
-Use a WSL terminal in the repository root, after `export PATH="$HOME/.local/bin:$PATH"`.
-Make the window tall enough that the command and all its output fit in one shot, or take
-two labelled shots ("A1 (1/2)", "A1 (2/2)"). Save them as `report/screenshots/<label>.png`.
+`python report/take_screenshots.py` (on Windows, with the cluster running) takes them all.
+For each label it opens a Windows Terminal window running bash in WSL, in the repository,
+runs the command against the cluster and captures the window. Long outputs are shown in
+labelled parts ("D1 (2 of 4)"), each the same command piped into `sed -n 'a,bp'`, so that
+nothing is cropped. The exact commands are in the script's `SHOTS` list; the table below
+says what each shot must show. The images go to `report/screenshots/`, and
 `report/build.py` puts them in the appendix in the order of this list.
 
 | Label | What must be visible | Command |

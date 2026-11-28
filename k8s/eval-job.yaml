@@ -49,9 +49,9 @@ spec:
               valueFrom: {configMapKeyRef: {name: rahbar-config, key: JUDGE_MODEL}}
             - name: HOSTED_BASE_URL
               valueFrom: {configMapKeyRef: {name: rahbar-config, key: HOSTED_BASE_URL}}
-          # Placeholders until Task 25 measures them (F5).
+          # Measured (F5): peak 34m CPU, 34Mi during a 41-question suite run (k8s/README.md).
           resources:
-            requests: {cpu: 50m, memory: 96Mi}
+            requests: {cpu: 50m, memory: 64Mi}
             limits: {cpu: 500m, memory: 256Mi}
           securityContext:
             allowPrivilegeEscalation: false

@@ -79,10 +79,11 @@ spec:
           env:
             - {name: BATCH, value: batch-a}
             - {name: INGEST_ARGS, value: ""}
-          # Placeholders until Task 25 measures them (F5); OCR of a scanned PDF is the peak.
+          # Measured (F5): a full rebuild (extract, OCR, embed 490 chunks) peaked at 1229Mi and
+          # at the old 1-CPU limit (throttled); see k8s/README.md.
           resources:
-            requests: {cpu: 250m, memory: 512Mi}
-            limits: {cpu: "1", memory: 1536Mi}
+            requests: {cpu: 500m, memory: 1280Mi}
+            limits: {cpu: "2", memory: 2Gi}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

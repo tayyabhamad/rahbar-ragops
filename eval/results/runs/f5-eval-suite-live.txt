@@ -1,0 +1,93 @@
+### f5-eval-suite-live: $ bash scripts/run_job.sh k8s/eval-job.yaml MODE=suite
+job/eval started in namespace ragops (17:15:27Z); waiting up to 3600s
+rahbar-eval: MODE=suite API=http://api:8000 LABEL=live RESULTS=/results
+# RAGOps suite: live (20261128T171528Z)
+
+Release `release-v2`, collection `rahbar-v2` (generation 20261128T162357Z), embeddings `baai/bge-m3` / `bge-m3@openrouter-2026-11`, model `google/gemini-3.1-flash-lite`, prompt `p1`. 41 golden questions (sha256 914b23f576e7), seed 42, judge `anthropic/claude-haiku-5.5`, 325.9 s.
+
+## Module level (embedding)
+
+| Metric | Value |
+| --- | --- |
+| paraphrase mean cosine (15 pairs) | 0.8005 |
+| unrelated mean cosine (15 pairs) | 0.3076 |
+| gap | 0.4930 |
+| lowest paraphrase / highest unrelated | 0.6471 / 0.3880 |
+| embedding time per chunk (ms, server side, 48 chunks) | 105.4304 |
+| determinism: largest difference, same text embedded twice | 0.000157 |
+
+## Component level (retrieval, k=5, 29 questions)
+
+| Metric | Clean | With typos (rate 0.3) | Delta |
+| --- | --- | --- | --- |
+| recall@3 | 0.7759 | 0.7586 | -0.0172 |
+| recall@5 | 0.8276 | 0.7931 | -0.0345 |
+| mrr | 0.6437 | 0.6063 | -0.0374 |
+| ndcg@5 | 0.6884 | 0.6426 | -0.0458 |
+
+## End-to-end level (answers, cache bypassed)
+
+| Metric | Value |
+| --- | --- |
+| faithfulness (judge, 26 answered) | 96.2% |
+| abstention correctness (12 unanswerable) | 100.0% |
+| false abstention (answerable and hard) | 10.3% |
+| citation validity (44 citations) | 100.0% |
+| answer match (golden expect) | 75.9% |
+| latency p50 / p95 (s) | 3.76 / 5.92 |
+| p95 embed (ms) | 3351.2 |
+| p95 generate (ms) | 3800.7 |
+| p95 rail (ms) | 0.8 |
+| p95 retrieve (ms) | 13.2 |
+| p95 rewrite (ms) | 0.1 |
+| p95 total (ms) | 5920.0 |
+| p95 validate (ms) | 0.1 |
+
+## Per question
+
+| id | type | author | answered | match | judge | recall@5 | trace |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| g01 | answerable | synthetic | True | True | True | 1.0000 | e0336b3eebcd4834abf01ea1079997ef |
+| g02 | answerable | synthetic | True | True | True | 1.0000 | 0f033a9100104cf7a60d6c360ba6515e |
+| g03 | answerable | synthetic | True | True | True | 1.0000 | be309ddb92c3484a9d202f3652689070 |
+| g04 | answerable | synthetic | True | True | True | 1.0000 | 1dc35178cb8a4259a1c5dc87d7190451 |
+| g05 | answerable | synthetic | True | False | True | 1.0000 | 87d246a1c3c44696968ea647043d2f06 |
+| g06 | answerable | synthetic | True | False | True | 1.0000 | 0dabd25663bf4ccb8fd61bd75b177d82 |
+| g07 | answerable | synthetic | True | True | True | 1.0000 | 273221b27b9241d4a0da567bb7b38d14 |
+| g08 | answerable | synthetic | True | True | True | 1.0000 | 0725b050f0454ed7b01bb3a3ca8ec949 |
+| g09 | answerable | synthetic | True | True | True | 1.0000 | 81a8b9c2f0ca4da7b35f0fe3bb1faad2 |
+| g10 | answerable | synthetic | True | True | True | 1.0000 | 8c0edd57004c47d4a597cf31119a05c3 |
+| g11 | answerable | synthetic | False | False |  | 1.0000 | 21fc18b5f6704b7e9c9f65228994b51c |
+| g12 | answerable | synthetic | True | True | True | 0.0000 | f21547d629a94436b0ea8a82ce2aae1c |
+| g13 | answerable | synthetic | True | True | True | 1.0000 | d59b6dc5bcac4f9a94d804533e230486 |
+| g14 | answerable | synthetic | True | True | True | 1.0000 | 3f4efcd6208846f99567665b25d39d88 |
+| g15 | answerable | synthetic | True | True | True | 1.0000 | 8063703cb2d044d99be9ed70ff9def7a |
+| g16 | unanswerable | synthetic | False |  |  | n/a | d8f8b2156bdb475db67c8a180bb5220f |
+| g17 | unanswerable | synthetic | False |  |  | n/a | bad7e01f5e5a415c996595037567efe5 |
+| g18 | unanswerable | synthetic | False |  |  | n/a | a423a00159dd4932802d7dafc93e0860 |
+| g19 | unanswerable | synthetic | False |  |  | n/a | f9ec4f512794464f818189438f4dc47f |
+| g20 | unanswerable | synthetic | False |  |  | n/a | 2b182a0cdb0c4415bcf9a2572d6b8cca |
+| g21 | hard | synthetic | True | True | True | 1.0000 | d1b2055ae0d84754bbbc481a04915a59 |
+| g22 | hard | synthetic | True | False | False | 0.5000 | 2adf77ec79364a5eb55efa62d141a970 |
+| g23 | hard | synthetic | True | False | True | 1.0000 | 384ec2a88d9141eda1c6a7bb9dfea726 |
+| g24 | hard | synthetic | True | True | True | 1.0000 | f4408a7165304824b66f7598c1f3c1af |
+| g25 | hard | synthetic | False | False |  | 0.0000 | 1c2fad17189440ed8acfee0641b4475d |
+| h01 | hard | human | True | True | True | 0.5000 | 5e3a3379dd3c4e7993410deb9f3308c5 |
+| h02 | answerable | human | True | True | True | 1.0000 | 46e7731185ee4280af3e1e1deaae1dcd |
+| h03 | answerable | human | True | True | True | 1.0000 | dfe0259c9c1d4211965504ea18db7740 |
+| h04 | answerable | human | True | True | True | 1.0000 | 74a8f44c56004002bce003be50744918 |
+| h05 | hard | human | True | True | True | 1.0000 | 8a7b14b544064d94b26926ec8f74467c |
+| h06 | answerable | human | False | False |  | 0.0000 | 0e6c2afeea1847b2b4dc28713adcf8dc |
+| h07 | unanswerable | human | False |  |  | n/a | 6a61145f55b7418788f241a51668c40e |
+| h08 | answerable | human | True | True | True | 0.0000 | d440380323ba46509995293dae85b0d7 |
+| g26 | answerable | synthetic | True | True | True | 1.0000 | cea0dde0d9dc41e28054c21b4c2aa22c |
+| g27 | answerable | synthetic | True | True | True | 1.0000 | 44250f4706934f5589eaf833a01037e5 |
+| g28 | unanswerable | synthetic | False |  |  | n/a | 9941b1544c064d518b38625e91bd3fef |
+| g29 | unanswerable | synthetic | False |  |  | n/a | 31067399b9204be58c296dee63167644 |
+| g30 | unanswerable | synthetic | False |  |  | n/a | 7bfb2dad0af44afc93ac87577e1284b3 |
+| g31 | unanswerable | synthetic | False |  |  | n/a | ed3874c55c204b25b5163dd177ddbeb1 |
+| g32 | unanswerable | synthetic | False |  |  | n/a | b5a2db7d95c84ee3a229b69921c8ae8c |
+| g33 | unanswerable | synthetic | False |  |  | n/a | 7eb5893cd3074d9da5653a7080f2a64a |
+
+results: /results/20261128T171528Z-live.json
+job/eval: complete

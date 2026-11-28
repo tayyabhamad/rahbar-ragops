@@ -1,0 +1,59 @@
+### f5-ingest-reindex-v3: $ bash scripts/run_job.sh k8s/ingest-job.yaml INGEST_ARGS=--reindex-from-lake --release release-v3
+job/ingest-reindex-221214 started in namespace ragops (17:12:14Z); waiting up to 3600s
+  have    undergraduate-academic-rules-aug-2023.pdf
+  have    academic-rules-handbook-jun-2026.pdf
+  have    prospectus-2026-academic-rules-and-regulations.pdf
+  have    student-handbook-jun-2026.pdf
+  have    annual-report-2019-20.pdf
+  have    annual-report-2023-24.pdf
+  have    fee-structure-page.html
+  have    grading-page.html
+  have    faculty-entrepreneurship-and-technical-start-ups-policy.pdf
+
+9 documents in /lake/inbox/batch-a
+{"ts": "2026-11-28T17:12:17Z", "logger": "rahbar.ingest", "msg": "ingest starting", "run_id": "20261128T171217Z", "releases": ["release-bad", "release-v1", "release-v2", "release-v3"], "pod": "ingest-reindex-221214-kh4hv"}
+{"ts": "2026-11-28T17:13:49Z", "logger": "rahbar.indexer.extract", "msg": "extracted pdf", "source": "undergraduate-academic-rules-aug-2023.pdf", "pages": 26, "ocr_pages": 24, "lost_pages": 0, "layout_pages": 26}
+{"ts": "2026-11-28T17:14:03Z", "logger": "rahbar.indexer.extract", "msg": "extracted pdf", "source": "academic-rules-handbook-jun-2026.pdf", "pages": 58, "ocr_pages": 5, "lost_pages": 0, "layout_pages": 58}
+{"ts": "2026-11-28T17:14:12Z", "logger": "rahbar.indexer.extract", "msg": "extracted pdf", "source": "annual-report-2019-20.pdf", "pages": 33, "ocr_pages": 0, "lost_pages": 0, "layout_pages": 33}
+{"ts": "2026-11-28T17:14:24Z", "logger": "rahbar.indexer.extract", "msg": "extracted pdf", "source": "annual-report-2023-24.pdf", "pages": 85, "ocr_pages": 0, "lost_pages": 0, "layout_pages": 85}
+{"ts": "2026-11-28T17:14:31Z", "logger": "rahbar.indexer.extract", "msg": "extracted html", "source": "fee-structure-page.html", "chars": 3745}
+{"ts": "2026-11-28T17:14:32Z", "logger": "rahbar.indexer.extract", "msg": "extracted html", "source": "fee-structure-2027-28.html", "chars": 677}
+{"ts": "2026-11-28T17:14:33Z", "logger": "rahbar.indexer.extract", "msg": "extracted html", "source": "grading-page.html", "chars": 4898}
+{"ts": "2026-11-28T17:14:37Z", "logger": "rahbar.indexer.extract", "msg": "extracted pdf", "source": "prospectus-2026-academic-rules-and-regulations.pdf", "pages": 5, "ocr_pages": 0, "lost_pages": 0, "layout_pages": 5}
+{"ts": "2026-11-28T17:14:38Z", "logger": "rahbar.indexer.extract", "msg": "extracted pdf", "source": "scholarship-renewal-policy-2026.pdf", "pages": 3, "ocr_pages": 0, "lost_pages": 0, "layout_pages": 3}
+{"ts": "2026-11-28T17:14:58Z", "logger": "rahbar.indexer.extract", "msg": "extracted pdf", "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf", "pages": 8, "ocr_pages": 8, "lost_pages": 0, "layout_pages": 8}
+{"ts": "2026-11-28T17:15:11Z", "logger": "rahbar.indexer.extract", "msg": "extracted pdf", "source": "student-handbook-jun-2026.pdf", "pages": 64, "ocr_pages": 4, "lost_pages": 0, "layout_pages": 64}
+{"ts": "2026-11-28T17:15:17Z", "logger": "rahbar.ingest", "msg": "run finished", "run_id": "20261128T171217Z", "mode": "reindex", "batch": null, "new": ["academic-rules@2023-08", "academic-rules@2026-06", "annual-report-2019-20@2019-20", "annual-report-2023-24@2023-24", "conduct-addendum@2026-09", "fee-structure@2026-27", "fee-structure@2027-28", "grading-page@2026", "library-rules@2026-01", "prospectus-academic-rules@2026", "scholarship-renewal@2026-07", "startup-policy@2022-05", "student-handbook@2026-06"], "chunks_embedded": {"rahbar-v3": 490}, "chunks_deleted": {"rahbar-v3": 0}, "orphans": {"rahbar-v3": []}}
+# Ingest report, run 20261128T171217Z (reindex)
+
+| Outcome | Count | Documents |
+| --- | ---: | --- |
+| new | 13 | academic-rules@2023-08, academic-rules@2026-06, annual-report-2019-20@2019-20, annual-report-2023-24@2023-24, conduct-addendum@2026-09, fee-structure@2026-27, fee-structure@2027-28, grading-page@2026, library-rules@2026-01, prospectus-academic-rules@2026, scholarship-renewal@2026-07, startup-policy@2022-05, student-handbook@2026-06 |
+| changed | 0 |  |
+| unchanged | 0 |  |
+| superseded | 0 |  |
+| quarantined | 0 |  |
+| deleted | 0 |  |
+| restored | 0 |  |
+
+| Collection | Chunks embedded | Chunks deleted | Orphans |
+| --- | ---: | ---: | --- |
+| rahbar-v3 | 490 | 0 | none |
+
+Chunks by doc_id in rahbar-v3 (read back from Chroma):
+
+| doc_id | chunks |
+| --- | ---: |
+| academic-rules | 129 |
+| annual-report-2019-20 | 41 |
+| annual-report-2023-24 | 146 |
+| conduct-addendum | 4 |
+| fee-structure | 12 |
+| grading-page | 7 |
+| library-rules | 7 |
+| prospectus-academic-rules | 19 |
+| scholarship-renewal | 1 |
+| startup-policy | 22 |
+| student-handbook | 102 |
+
+job/ingest-reindex-221214: complete

@@ -1,0 +1,1 @@
+### f5-drop-v3-index: $ kubectl exec -n ragops deploy/toolbox -- rm -f /lake/index/rahbar-v3.json

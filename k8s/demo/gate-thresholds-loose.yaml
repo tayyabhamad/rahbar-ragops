@@ -1,0 +1,16 @@
+# F2 demo only (not in kustomization.yaml): the same ConfigMap with the recall@5 rule
+# loosened. Applying it and rerunning the gate Job turns release-bad's FAIL into a PASS
+# with no image rebuilt; `kubectl apply -f k8s/04-gate-thresholds.yaml` restores it.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gate-thresholds
+  namespace: ragops
+  labels: {app.kubernetes.io/part-of: rahbar}
+data:
+  gate.yaml: |
+    # LOOSENED for the F2 demo: recall@5 may drop by up to 30 points.
+    max_recall5_drop: 0.30
+    min_faithfulness: 0.80
+    max_p95_latency_s: 10.0
+    max_abstention_drop: 0.0
