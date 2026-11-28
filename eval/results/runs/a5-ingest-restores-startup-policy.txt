@@ -1,0 +1,65 @@
+### a5-ingest-restores-startup-policy: $ bash scripts/run_job.sh k8s/ingest-job.yaml
+job/ingest-batch-a-204309 started in namespace ragops (15:43:09Z); waiting up to 3600s
+  have    undergraduate-academic-rules-aug-2023.pdf
+  have    academic-rules-handbook-jun-2026.pdf
+  have    prospectus-2026-academic-rules-and-regulations.pdf
+  have    student-handbook-jun-2026.pdf
+  have    annual-report-2019-20.pdf
+  have    annual-report-2023-24.pdf
+  have    fee-structure-page.html
+  have    grading-page.html
+  fetch   Faculty Entrepreneurship and Technical Start-ups Policy
+          faculty-entrepreneurship-and-technical-start-ups-policy.pdf, 3,872,809 bytes
+
+9 documents in /lake/inbox/batch-a
+{"ts": "2026-11-28T15:43:15Z", "logger": "rahbar.ingest", "msg": "ingest starting", "run_id": "20261128T154315Z", "releases": ["release-bad", "release-v1", "release-v2", "release-v3"], "pod": "ingest-batch-a-204309-sr7j9"}
+{"ts": "2026-11-28T15:43:16Z", "logger": "rahbar.ingest", "msg": "batch started", "run_id": "20261128T154315Z", "batch": "batch-a", "documents": 9, "collections": ["rahbar-v1"]}
+{"ts": "2026-11-28T15:43:48Z", "logger": "rahbar.indexer.extract", "msg": "extracted pdf", "source": "faculty-entrepreneurship-and-technical-start-ups-policy.pdf", "pages": 8, "ocr_pages": 8, "lost_pages": 0, "layout_pages": 8}
+{"ts": "2026-11-28T15:43:53Z", "logger": "rahbar.ingest", "msg": "indexed", "doc_id": "startup-policy", "version": "2022-05", "action": "index", "changed": false}
+{"ts": "2026-11-28T15:43:53Z", "logger": "rahbar.ingest", "msg": "run finished", "run_id": "20261128T154315Z", "mode": "batch", "batch": "batch-a", "new": ["startup-policy@2022-05"], "unchanged": ["academic-rules@2023-08", "academic-rules@2026-06", "annual-report-2019-20@2019-20", "annual-report-2023-24@2023-24", "fee-structure@2026-27", "grading-page@2026", "prospectus-academic-rules@2026", "student-handbook@2026-06"], "chunks_embedded": {"rahbar-v1": 26}, "chunks_deleted": {"rahbar-v1": 0}, "orphans": {"rahbar-v1": []}}
+# Ingest report, run 20261128T154315Z (batch, batch batch-a)
+
+| Outcome | Count | Documents |
+| --- | ---: | --- |
+| new | 1 | startup-policy@2022-05 |
+| changed | 0 |  |
+| unchanged | 8 | academic-rules@2023-08, academic-rules@2026-06, annual-report-2019-20@2019-20, annual-report-2023-24@2023-24, fee-structure@2026-27, grading-page@2026, prospectus-academic-rules@2026, student-handbook@2026-06 |
+| superseded | 0 |  |
+| quarantined | 0 |  |
+| deleted | 0 |  |
+| restored | 0 |  |
+
+| Collection | Chunks embedded | Chunks deleted | Orphans |
+| --- | ---: | ---: | --- |
+| rahbar-v1 | 26 | 0 | none |
+
+Chunks by doc_id in rahbar-v1 (read back from Chroma):
+
+| doc_id | chunks |
+| --- | ---: |
+| academic-rules | 171 |
+| annual-report-2019-20 | 66 |
+| annual-report-2023-24 | 232 |
+| fee-structure | 8 |
+| grading-page | 9 |
+| prospectus-academic-rules | 34 |
+| startup-policy | 26 |
+| student-handbook | 157 |
+
+# Verification report, run 20261128T154315Z
+
+9 documents: 9 passed, 0 quarantined, 8 unchanged. Failures by check: quality 0, completeness 0, recency 0, uniqueness 0.
+
+| File | doc_id@version | quality | completeness | recency | uniqueness | Action |
+| --- | --- | --- | --- | --- | --- | --- |
+| undergraduate-academic-rules-aug-2023.pdf | academic-rules@2023-08 | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | unchanged |
+| academic-rules-handbook-jun-2026.pdf | academic-rules@2026-06 | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | unchanged |
+| annual-report-2019-20.pdf | annual-report-2019-20@2019-20 | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | unchanged |
+| annual-report-2023-24.pdf | annual-report-2023-24@2023-24 | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | unchanged |
+| fee-structure-page.html | fee-structure@2026-27 | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | unchanged |
+| grading-page.html | grading-page@2026 | pass: unchanged since run 20261128T154247Z | pass: unchanged since run 20261128T154247Z | pass: unchanged since run 20261128T154247Z | pass: unchanged since run 20261128T154247Z | unchanged |
+| prospectus-2026-academic-rules-and-regulations.pdf | prospectus-academic-rules@2026 | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | unchanged |
+| faculty-entrepreneurship-and-technical-start-ups-policy.pdf | startup-policy@2022-05 | pass: 9852 characters, letters 95%, word-like 94%, 8 OCR pages | pass: metadata complete (inferred: pages) | pass: first version of startup-policy | pass: unique (closest: student-handbook, cosine 0.804) | index |
+| student-handbook-jun-2026.pdf | student-handbook@2026-06 | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | pass: unchanged since run 20261128T153702Z | unchanged |
+
+job/ingest-batch-a-204309: complete

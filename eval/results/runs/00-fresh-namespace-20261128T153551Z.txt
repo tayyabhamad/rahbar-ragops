@@ -1,0 +1,91 @@
+$ kubectl delete namespace ragops --wait=true
+namespace "ragops" deleted
+$ make secret && kubectl apply -k k8s/
+namespace/ragops created
+secret/rahbar-secret created
+namespace/ragops configured
+serviceaccount/api created
+serviceaccount/chroma created
+serviceaccount/eval created
+serviceaccount/ingest created
+serviceaccount/redis created
+serviceaccount/toolbox created
+configmap/gate-thresholds created
+configmap/rahbar-config created
+configmap/release-bad created
+configmap/release-v1 created
+configmap/release-v2 created
+configmap/release-v3 created
+service/api created
+service/api-candidate created
+service/chroma created
+service/redis created
+persistentvolumeclaim/lake created
+persistentvolumeclaim/redis-data created
+persistentvolumeclaim/results created
+persistentvolumeclaim/traces created
+deployment.apps/api created
+deployment.apps/api-candidate created
+deployment.apps/redis created
+deployment.apps/toolbox created
+statefulset.apps/chroma created
+cronjob.batch/ingest created
+networkpolicy.networking.k8s.io/allow-dns-egress created
+networkpolicy.networking.k8s.io/allow-to-api created
+networkpolicy.networking.k8s.io/allow-to-chroma created
+networkpolicy.networking.k8s.io/allow-to-redis created
+networkpolicy.networking.k8s.io/api-egress created
+networkpolicy.networking.k8s.io/default-deny created
+networkpolicy.networking.k8s.io/eval-egress created
+networkpolicy.networking.k8s.io/ingest-egress created
+Waiting for 1 pods to be ready...
+statefulset rolling update complete 1 pods at revision chroma-57685d7c68...
+deployment "redis" successfully rolled out
+deployment "toolbox" successfully rolled out
+NAME                                READY   STATUS    RESTARTS   AGE
+pod/api-5cb474578d-cvmkq            0/1     Running   0          5s
+pod/api-5cb474578d-pj9d2            0/1     Running   0          5s
+pod/api-candidate-9b9556b4c-pqjmj   0/1     Running   0          5s
+pod/chroma-0                        1/1     Running   0          4s
+pod/redis-5d948d4c5f-jn52n          1/1     Running   0          5s
+pod/toolbox-974587cd-kkgmn          1/1     Running   0          4s
+
+NAME                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/api             ClusterIP   10.102.72.76     <none>        8000/TCP   5s
+service/api-candidate   ClusterIP   10.109.88.170    <none>        8000/TCP   5s
+service/chroma          ClusterIP   10.106.184.232   <none>        8000/TCP   5s
+service/redis           ClusterIP   10.101.18.236    <none>        6379/TCP   5s
+
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api             0/2     2            0           5s
+deployment.apps/api-candidate   0/1     1            0           5s
+deployment.apps/redis           1/1     1            1           5s
+deployment.apps/toolbox         1/1     1            1           4s
+
+NAME                                      DESIRED   CURRENT   READY   AGE
+replicaset.apps/api-5cb474578d            2         2         0       5s
+replicaset.apps/api-candidate-9b9556b4c   1         1         0       5s
+replicaset.apps/redis-5d948d4c5f          1         1         1       5s
+replicaset.apps/toolbox-974587cd          1         1         1       4s
+
+NAME                      READY   AGE
+statefulset.apps/chroma   1/1     4s
+
+NAME                   SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/ingest   0 3 * * 1   <none>     False     0        <none>          4s
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/chroma-data-chroma-0   Bound    pvc-5d341c33-dbdb-47c4-900a-22b8c9d890c7   3Gi        RWO            standard       <unset>                 4s
+persistentvolumeclaim/lake                   Bound    pvc-2e44ff4f-bc61-4ac8-b575-c68367910634   5Gi        RWO            standard       <unset>                 5s
+persistentvolumeclaim/redis-data             Bound    pvc-e62f425f-1719-461a-8127-326a9e678c9f   1Gi        RWO            standard       <unset>                 5s
+persistentvolumeclaim/results                Bound    pvc-a0b0a271-b6c6-4f34-a77f-7f29268a67ae   1Gi        RWO            standard       <unset>                 5s
+persistentvolumeclaim/traces                 Bound    pvc-b98493c4-3544-4d82-ae8c-3d335481daf4   1Gi        RWO            standard       <unset>                 5s
+
+NAME                         DATA   AGE
+configmap/gate-thresholds    1      5s
+configmap/kube-root-ca.crt   1      6s
+configmap/rahbar-config      26     5s
+configmap/release-bad        10     5s
+configmap/release-v1         10     5s
+configmap/release-v2         10     5s
+configmap/release-v3         10     5s

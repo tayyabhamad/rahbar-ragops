@@ -1,0 +1,2 @@
+### b1: $ kubectl apply -f k8s/eval-job.yaml
+job/eval started in namespace ragops (15:44:40Z); waiting up to 3600s
