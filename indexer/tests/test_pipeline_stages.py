@@ -7,6 +7,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from fakes import FakeClient
 from pipeline.chunk import chunk, storage_amplification
 from pipeline.clean import clean, clean_text
 from pipeline.extract import extract
@@ -171,48 +172,7 @@ def test_chunk_rejects_bad_settings() -> None:
 
 # ---------------------------------------------------------------- store
 
-class _FakeCollection:
-    def __init__(self, metadata: dict) -> None:
-        self.metadata = metadata
-        self.rows: dict[str, tuple] = {}
-
-    def upsert(self, ids, documents, embeddings, metadatas) -> None:
-        for i, d, e, m in zip(ids, documents, embeddings, metadatas):
-            self.rows[i] = (d, e, m)
-
-    def get(self, limit, offset, include):
-        ids = list(self.rows)[offset:offset + limit]
-        return {"ids": ids}
-
-    def delete(self, ids) -> None:
-        for i in ids:
-            self.rows.pop(i, None)
-
-    def modify(self, metadata) -> None:
-        self.last_modify = dict(metadata)
-        self.metadata = {**self.metadata, **metadata}
-
-    def count(self) -> int:
-        return len(self.rows)
-
-
-class _FakeClient:
-    def __init__(self) -> None:
-        self.collections: dict[str, _FakeCollection] = {}
-        self.deleted: list[str] = []
-
-    def get_collection(self, name):
-        if name not in self.collections:
-            raise ValueError("missing")
-        return self.collections[name]
-
-    def delete_collection(self, name) -> None:
-        self.deleted.append(name)
-        del self.collections[name]
-
-    def create_collection(self, name, metadata):
-        self.collections[name] = _FakeCollection(metadata)
-        return self.collections[name]
+_FakeClient = FakeClient
 
 
 def _settings(model: str = "nomic-embed-text"):
