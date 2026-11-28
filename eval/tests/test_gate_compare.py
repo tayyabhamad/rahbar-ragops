@@ -108,6 +108,20 @@ def test_label_run_records_human_verdicts_and_skips_unanswered(tmp_path: Path) -
     assert any("t1" in s for s in shown)          # the passages are shown to the labeller
 
 
+def test_record_writes_given_verdicts(tmp_path: Path) -> None:
+    from label import record
+
+    run = _labelled_run(tmp_path)
+    labels = tmp_path / "human_labels.jsonl"
+
+    n = record(run, "Tayyab", {"g01": True, "g02": True}, labels)
+
+    rows = [json.loads(x) for x in labels.read_text(encoding="utf-8").splitlines()]
+    assert n == 2 and {r["question_id"]: r["human_supported"] for r in rows} == \
+        {"g01": True, "g02": True}
+    assert agreement(run, labels)["rate"] == 0.5
+
+
 def test_agreement_rate(tmp_path: Path) -> None:
     run = _labelled_run(tmp_path)
     labels = tmp_path / "human_labels.jsonl"

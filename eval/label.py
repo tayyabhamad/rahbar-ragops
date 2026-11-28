@@ -73,6 +73,22 @@ def label_run(run_path: Path, labeller: str, n: int, labels_path: Path = LABELS,
     return count
 
 
+def record(run_path: Path, labeller: str, verdicts: dict[str, bool],
+           labels_path: Path = LABELS) -> int:
+    """Write labels the labeller gave outside this tool (e.g. read aloud or typed in a
+    chat while looking at the same question, passages and answer)."""
+    run = json.loads(run_path.read_text(encoding="utf-8"))
+    answers = {q["id"]: q for q in run.get("per_question", [])}
+    with labels_path.open("a", encoding="utf-8") as handle:
+        for qid, supported in verdicts.items():
+            handle.write(json.dumps({
+                "run": run_path.name, "question_id": qid,
+                "answer_sha256": _sha(answers[qid].get("answer") or ""),
+                "human_supported": supported, "labeller": labeller,
+                "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n")
+    return len(verdicts)
+
+
 def agreement(run_path: Path, labels_path: Path = LABELS) -> dict[str, Any]:
     run = json.loads(run_path.read_text(encoding="utf-8"))
     answers = {q["id"]: q for q in run.get("per_question", [])}
@@ -106,9 +122,19 @@ def main(argv: list[str] | None = None) -> int:
     lab.add_argument("--n", type=int, default=8)
     agr = sub.add_parser("agreement")
     agr.add_argument("run", type=Path)
+    rec = sub.add_parser("record", help="record labels given elsewhere: g01=y g02=n ...")
+    rec.add_argument("run", type=Path)
+    rec.add_argument("--labeller", required=True)
+    rec.add_argument("verdicts", nargs="+")
     args = parser.parse_args(argv)
     if args.command == "label":
         label_run(args.run, args.labeller, args.n)
+        return 0
+    if args.command == "record":
+        pairs = dict(v.split("=", 1) for v in args.verdicts)
+        n = record(args.run, args.labeller,
+                   {k: v.strip().lower() in {"y", "yes", "true", "1"} for k, v in pairs.items()})
+        print(f"{n} labels recorded in {LABELS}")
         return 0
     result = agreement(args.run)
     rate = "n/a" if result["rate"] is None else f"{result['rate']:.0%}"
