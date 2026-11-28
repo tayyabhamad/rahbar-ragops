@@ -1,0 +1,6 @@
+### f3-ask-v3-hatisthepape: $ bash scripts/ask.sh "What is the paper rechecking fee per course?" api
+answer: The provided documents do not specify the exact monetary amount for the paper rechecking fee; they only state that an application must be submitted on the prescribed form along with the required rechecking fee.
+answered_from_context: False | cached: False
+citations: [('academic-rules-handbook-jun-2026.pdf', 27)]
+retrieved: [('academic-rules', '2026-06', 27, 0.551), ('fee-structure', '2027-28', 1, 0.457), ('fee-structure', '2027-28', 1, 0.434), ('academic-rules', '2026-06', 25, 0.431), ('grading-page', '2026', 1, 0.43)]
+trace_id: aa6cdbe0cdd0486e8ae1f44cf343bcda

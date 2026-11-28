@@ -1,0 +1,2 @@
+### c3-edit-configmap: $ kubectl apply -f /tmp/gate-thresholds-loose.json
+configmap/gate-thresholds configured

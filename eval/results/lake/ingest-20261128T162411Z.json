@@ -1,0 +1,53 @@
+{
+  "run_id": "20261128T162411Z",
+  "mode": "reindex",
+  "batch": null,
+  "outcomes": {
+    "new": [
+      "academic-rules@2023-08",
+      "academic-rules@2026-06",
+      "annual-report-2019-20@2019-20",
+      "annual-report-2023-24@2023-24",
+      "conduct-addendum@2026-09",
+      "fee-structure@2026-27",
+      "fee-structure@2027-28",
+      "grading-page@2026",
+      "library-rules@2026-01",
+      "prospectus-academic-rules@2026",
+      "scholarship-renewal@2026-07",
+      "startup-policy@2022-05",
+      "student-handbook@2026-06"
+    ],
+    "changed": [],
+    "unchanged": [],
+    "superseded": [],
+    "quarantined": [],
+    "deleted": [],
+    "restored": []
+  },
+  "chunks_embedded": {
+    "rahbar-bad": 720
+  },
+  "chunks_deleted": {
+    "rahbar-bad": 0
+  },
+  "chunks_by_doc_id": {
+    "rahbar-bad": {
+      "academic-rules": 171,
+      "annual-report-2019-20": 66,
+      "annual-report-2023-24": 232,
+      "conduct-addendum": 4,
+      "fee-structure": 12,
+      "grading-page": 9,
+      "library-rules": 7,
+      "prospectus-academic-rules": 34,
+      "scholarship-renewal": 2,
+      "startup-policy": 26,
+      "student-handbook": 157
+    }
+  },
+  "orphans": {
+    "rahbar-bad": []
+  },
+  "verification_report": null
+}

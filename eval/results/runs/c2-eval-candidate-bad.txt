@@ -1,0 +1,93 @@
+### c2-eval-candidate-bad: $ bash scripts/run_job.sh k8s/eval-job-candidate.yaml
+job/eval-candidate started in namespace ragops (16:39:34Z); waiting up to 3600s
+rahbar-eval: MODE=suite-gate API=http://api-candidate:8000 LABEL=candidate RESULTS=/results
+# RAGOps suite: candidate (20261128T163935Z)
+
+Release `release-bad`, collection `rahbar-bad` (generation 20261128T162755Z), embeddings `local-hash-v1` / `local-hash-v1`, model `google/gemini-3.1-flash-lite`, prompt `p1`. 33 golden questions (sha256 d3d998377fa0), seed 42, judge `anthropic/claude-haiku-5.5`, 100.3 s.
+
+## Module level (embedding)
+
+| Metric | Value |
+| --- | --- |
+| paraphrase mean cosine (15 pairs) | 0.1574 |
+| unrelated mean cosine (15 pairs) | 0.0145 |
+| gap | 0.1428 |
+| lowest paraphrase / highest unrelated | 0.0000 / 0.2182 |
+| embedding time per chunk (ms, server side, 48 chunks) | 0.2087 |
+| determinism: largest difference, same text embedded twice | 0 |
+
+## Component level (retrieval, k=5, 27 questions)
+
+| Metric | Clean | With typos (rate 0.3) | Delta |
+| --- | --- | --- | --- |
+| recall@3 | 0.5556 | 0.4259 | -0.1296 |
+| recall@5 | 0.5926 | 0.4815 | -0.1111 |
+| mrr | 0.5444 | 0.3975 | -0.1469 |
+| ndcg@5 | 0.5425 | 0.4127 | -0.1299 |
+
+## End-to-end level (answers, cache bypassed)
+
+| Metric | Value |
+| --- | --- |
+| faithfulness (judge, 16 answered) | 87.5% |
+| abstention correctness (6 unanswerable) | 100.0% |
+| false abstention (answerable and hard) | 40.7% |
+| citation validity (28 citations) | 100.0% |
+| answer match (golden expect) | 48.1% |
+| latency p50 / p95 (s) | 2.14 / 3.43 |
+| p95 embed (ms) | 0.1 |
+| p95 generate (ms) | 3604.6 |
+| p95 rail (ms) | 0.5 |
+| p95 retrieve (ms) | 10.6 |
+| p95 rewrite (ms) | 0.0 |
+| p95 total (ms) | 3426.4 |
+| p95 validate (ms) | 0.1 |
+
+## Per question
+
+| id | type | author | answered | match | judge | recall@5 | trace |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| g01 | answerable | synthetic | True | True | False | 1.0000 | 9438c2186db6466eaa434b8e586ad8de |
+| g02 | answerable | synthetic | True | True | True | 1.0000 | 5cd512332cb8425183000345f1022c2f |
+| g03 | answerable | synthetic | True | True | True | 1.0000 | 60cc7c9e37e040eab932e3560553fa27 |
+| g04 | answerable | synthetic | True | True | True | 1.0000 | 7029a844b6a943d5a9e90d87cbcd1f1e |
+| g05 | answerable | synthetic | True | False | True | 1.0000 | 75b05e89a5644b21ab72fc43a9707c0d |
+| g06 | answerable | synthetic | False | False |  | 1.0000 | fb2b7cb970e64216b3556d63e145c7fd |
+| g07 | answerable | synthetic | True | True | True | 1.0000 | 1211e966f70349278464e4901956b6db |
+| g08 | answerable | synthetic | True | True | True | 1.0000 | d7b1eef3f1404f2680e7eae38c50a4b0 |
+| g09 | answerable | synthetic | False | False |  | 0.0000 | 0364151d841a42d3a38ba59f08cf7041 |
+| g10 | answerable | synthetic | True | True | True | 1.0000 | 1c981a3e0eb14785acdaedf355659c0b |
+| g11 | answerable | synthetic | False | False |  | 1.0000 | a8b04181eac94deba1ef794548840150 |
+| g12 | answerable | synthetic | True | True | True | 0.0000 | 38fbbdea18c44a199c9926b2df9b03d0 |
+| g13 | answerable | synthetic | False | False |  | 0.0000 | da12672f7d9f465dbe92cdd71a7a67ee |
+| g14 | answerable | synthetic | True | True | True | 1.0000 | 9e3b005165d54f9a978d48254b603d73 |
+| g15 | answerable | synthetic | False | False |  | 0.0000 | 566603dbb47648d0acb3977730dbba6b |
+| g16 | unanswerable | synthetic | False |  |  | n/a | bbf2f3b37f684ddf935d698400d22254 |
+| g17 | unanswerable | synthetic | False |  |  | n/a | f2963a303f154ee093c3249f2530e964 |
+| g18 | unanswerable | synthetic | False |  |  | n/a | 4e8958db164e4583a6edc51ac25f3df1 |
+| g19 | unanswerable | synthetic | False |  |  | n/a | ff5784e90b4b423294c6d24722779fc4 |
+| g20 | unanswerable | synthetic | False |  |  | n/a | 4e0d138704c84a12903161330ba5c64e |
+| g21 | hard | synthetic | False | False |  | 0.0000 | 9dca8928a83b401e897ece2fa1b864be |
+| g22 | hard | synthetic | True | False | False | 0.5000 | bcf6ada758e04b7aa77215eb5b186548 |
+| g23 | hard | synthetic | True | False | True | 0.5000 | a1556623e2804ba2a3d819458f772040 |
+| g24 | hard | synthetic | True | True | True | 1.0000 | 14653c3c7bef42b686c0104b1b56d4aa |
+| g25 | hard | synthetic | False | False |  | 0.0000 | a2b069faa20346d6a5bd59024a0eae29 |
+| h01 | hard | human | True | True | True | 1.0000 | cf879c98c1bc49e28c65336e6fc7d23f |
+| h02 | answerable | human | True | True | True | 1.0000 | b0ec0e41594f49bbbaa5aa9ff5f9b849 |
+| h03 | answerable | human | False | False |  | 0.0000 | 1f5607e5c5fd4da1babe4e151c47068c |
+| h04 | answerable | human | True | True | True | 1.0000 | 3e920e9fd5e3440aa13f34793ab2387e |
+| h05 | hard | human | False | False |  | 0.0000 | 1b4e487e22dc4c58bad7ee13e880316f |
+| h06 | answerable | human | False | False |  | 0.0000 | aebe565ca63742149f5295fc7314d522 |
+| h07 | unanswerable | human | False |  |  | n/a | 7dca945d9518475c8c4827e60429cfcb |
+| h08 | answerable | human | False | False |  | 0.0000 | da586508b463487c998ad453b878fd41 |
+
+results: /results/20261128T163935Z-candidate.json
+release gate: candidate 20261128T163935Z-candidate.json (release release-bad, collection rahbar-bad)
+              baseline  baseline.json; thresholds /config/gate.yaml
+rule                   baseline  candidate  limit                              result
+recall@5                 0.7778     0.5926  >= baseline - 0.02 = 0.7578        FAIL
+faithfulness             0.8750     0.8750  >= 0.8                             pass
+latency_p95_s            5.7239     3.4306  <= 10.0                            pass
+abstention_correct       1.0000     1.0000  >= baseline - 0.0                  pass
+GATE: FAIL
+job/eval-candidate: failed

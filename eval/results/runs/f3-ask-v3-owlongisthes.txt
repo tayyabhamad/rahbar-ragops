@@ -1,0 +1,6 @@
+### f3-ask-v3-owlongisthes: $ bash scripts/ask.sh "How long is the summer semester?" api
+answer: The summer semester is an 8-week semester.
+answered_from_context: True | cached: False
+citations: [('academic-rules-handbook-jun-2026.pdf', 28)]
+retrieved: [('academic-rules', '2026-06', 28, 0.669), ('academic-rules', '2026-06', 29, 0.609), ('academic-rules', '2026-06', 6, 0.541), ('prospectus-academic-rules', '2026', 3, 0.523), ('academic-rules', '2026-06', 7, 0.511)]
+trace_id: 1de1659bc47e458a926d693b0c7764d0

@@ -46,11 +46,13 @@ def _ts(trace: dict[str, Any]) -> datetime | None:
 
 
 def summarize(traces: Iterable[dict[str, Any]], since: datetime | None,
-              until: datetime | None) -> dict[str, Any]:
+              until: datetime | None, release: str | None = None) -> dict[str, Any]:
     window = []
     for t in traces:
         ts = _ts(t)
         if ts is None or (since and ts < since) or (until and ts > until):
+            continue
+        if release and t.get("release") != release:
             continue
         window.append(t)
     top1 = [max(r["score"] for r in t["retrieved"]) for t in window if t.get("retrieved")]
@@ -140,10 +142,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--since", type=_parse_time)
     parser.add_argument("--until", type=_parse_time)
     parser.add_argument("--last", type=_parse_last, help="e.g. 2h: since now minus 2 hours")
+    parser.add_argument("--release", help="only the traces of this release (e.g. release-v3)")
     parser.add_argument("--out", type=Path, help="also write the summary as JSON")
     args = parser.parse_args(argv)
     since = args.since or (datetime.now(timezone.utc) - args.last if args.last else None)
-    summary = summarize(load_traces(args.dir), since, args.until)
+    summary = summarize(load_traces(args.dir), since, args.until, args.release)
     _print(summary)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)

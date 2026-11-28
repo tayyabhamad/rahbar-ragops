@@ -101,6 +101,14 @@ def _t(ts: str, total: float, top1: float, answered: bool, cache: str, actions: 
             "latency_ms": {"retrieve": total / 10, "total": total}}
 
 
+def test_summarize_one_release() -> None:
+    traces = [_t("2026-11-28T10:00:00Z", 100, 0.80, True, "miss"),
+              _t("2026-11-28T10:01:00Z", 200, 0.40, False, "miss", release="release-v3")]
+    s = summarize(traces, None, None, release="release-v3")
+    assert s["count"] == 1 and s["abstention_rate"] == 1.0
+    assert s["top1_similarity"]["max"] == 0.40 and s["by_release"] == {"release-v3": 1}
+
+
 def test_summarize_window_and_p95() -> None:
     traces = [
         _t("2026-11-28T09:00:00Z", 999, 0.9, True, "miss"),          # outside the window

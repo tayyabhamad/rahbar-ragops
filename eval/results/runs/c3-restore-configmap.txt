@@ -1,0 +1,2 @@
+### c3-restore-configmap: $ kubectl apply -f k8s/04-gate-thresholds.yaml
+configmap/gate-thresholds configured

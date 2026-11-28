@@ -1,0 +1,6 @@
+### f3-ask-v3-hatattendanc: $ bash scripts/ask.sh "What attendance is required in lectures?" api
+answer: Students are required to maintain 100% attendance in lectures, labs, tutorials, seminars, and discussions. The HoD may condone an absence of up to 20% of the total attendance for genuine reasons, such as illness.
+answered_from_context: True | cached: False
+citations: [('academic-rules-handbook-jun-2026.pdf', 10)]
+retrieved: [('conduct-addendum', '2026-09', 1, 0.617), ('academic-rules', '2026-06', 10, 0.601), ('prospectus-academic-rules', '2026', 1, 0.557), ('academic-rules', '2026-06', 11, 0.555), ('academic-rules', '2026-06', 8, 0.509)]
+trace_id: 455838303eb149669d6087e6d02fca7d

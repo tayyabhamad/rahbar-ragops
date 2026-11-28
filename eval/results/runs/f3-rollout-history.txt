@@ -1,0 +1,8 @@
+### f3-rollout-history: $ kubectl rollout history deployment/api -n ragops
+deployment.apps/api 
+REVISION  CHANGE-CAUSE
+1         release-v1: baseline (bge-m3, chunks 250/40, top_k 5)
+2         release-v1: baseline (bge-m3, chunks 250/40, top_k 5)
+3         release-v2: chunks 400/60, gate passed
+4         release-v3: new embedder, hotfix pushed without the gate
+

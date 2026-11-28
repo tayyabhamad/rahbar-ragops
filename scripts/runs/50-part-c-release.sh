@@ -36,9 +36,13 @@ run c3-gate-after-edit bash scripts/run_job.sh k8s/jobs/gate-job.yaml
 run c3-restore-configmap kubectl apply -f k8s/04-gate-thresholds.yaml
 run c3-gate-after-restore bash scripts/run_job.sh k8s/jobs/gate-job.yaml
 
-# F3: the candidate goes back to release-v2 and, the gate having passed, is released
+# F3: the candidate goes back to release-v2 and is released only if its gate passed
+# (this check was missing in the first run; see 55-part-c-redo.sh)
 use_release api-candidate release-v2 "release-v2: candidate (chunks 400/60)"
 kubectl rollout status deployment/api-candidate -n "$NS" --timeout=600s
+if ! grep -q "job/eval-candidate: complete" "$OUT/c1-eval-candidate-v2.txt"; then
+  echo "release-v2 failed its gate: not promoted; rerun with 55-part-c-redo.sh"; exit 1
+fi
 use_release api release-v2 "release-v2: chunks 400/60, gate passed"
 run f3-rollout-status-v2 kubectl rollout status deployment/api -n "$NS" --timeout=600s
 ask f3-ask-after-v2 "What minimum CGPA does an undergraduate need to avoid academic warning?"
