@@ -1,0 +1,39 @@
+{
+  "run_id": "20261128T170150Z",
+  "mode": "reindex",
+  "batch": null,
+  "outcomes": {
+    "new": [],
+    "changed": [],
+    "unchanged": [],
+    "superseded": [],
+    "quarantined": [],
+    "deleted": [],
+    "restored": []
+  },
+  "chunks_embedded": {
+    "rahbar-v3": 0
+  },
+  "chunks_deleted": {
+    "rahbar-v3": 0
+  },
+  "chunks_by_doc_id": {
+    "rahbar-v3": {
+      "academic-rules": 129,
+      "annual-report-2019-20": 41,
+      "annual-report-2023-24": 146,
+      "conduct-addendum": 4,
+      "fee-structure": 12,
+      "grading-page": 7,
+      "library-rules": 7,
+      "prospectus-academic-rules": 19,
+      "scholarship-renewal": 1,
+      "startup-policy": 22,
+      "student-handbook": 102
+    }
+  },
+  "orphans": {
+    "rahbar-v3": []
+  },
+  "verification_report": null
+}

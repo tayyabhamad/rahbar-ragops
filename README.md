@@ -77,8 +77,17 @@ Then follow `k8s/README.md` for the first ingestion and the first evaluation.
 | E3: drift | `python eval/compare.py <before-B>.json <after-B>.json` | what changed after Batch B |
 | F: everything on the cluster | `kubectl get all,pvc,configmap,cronjob,job -n ragops` | |
 | F3: release and undo | see "Controlled release" in `k8s/README.md` | `kubectl rollout status`, `kubectl rollout undo` |
-| F5: resources | `make top` while a Job runs | `eval/results/resources-<ts>.txt` |
+| F5: resources | `bash scripts/runs/80-part-f-resources.sh` (samples `kubectl top` during a full reindex Job and an eval Job; `make top` samples on its own) | `eval/results/resources-<ts>.txt`, peaks in `eval/results/runs/f5-peaks.txt` |
 | Results into git | `make pull` | `eval/results/lake/`, `eval/results/cluster/`, `traces/` |
+| G: screenshots, report | `python report/take_screenshots.py` (Windows, cluster running), then `python report/build.py` | `report/screenshots/*.png`, `report/report.pdf` |
+
+The runs behind every number in the report are scripted in order, each step's command
+and output kept in `eval/results/runs/<step>.txt`:
+- `scripts/runs/00-fresh-namespace.sh`
+- `10-part-a-batch-a.sh`, `20-part-b-baseline.sh`, `30-part-a-batch-b.sh`,
+  `40-part-b-after-batch-b.sh`
+- `50-part-c-release.sh` and `55-part-c-redo.sh`
+- `60-part-d-traces.sh`, `70-part-e-coverage.sh before|after`, `80-part-f-resources.sh`
 
 ## Tests
 

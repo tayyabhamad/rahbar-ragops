@@ -1,0 +1,51 @@
+{
+  "ts": "20261128T172751Z",
+  "passed": false,
+  "candidate": "20261128T163935Z-candidate.json",
+  "baseline": "baseline.json",
+  "thresholds": {
+    "max_recall5_drop": 0.02,
+    "min_faithfulness": 0.8,
+    "max_p95_latency_s": 10.0,
+    "max_abstention_drop": 0.0
+  },
+  "rules": [
+    {
+      "rule": "recall@5",
+      "baseline": 0.7777777777777778,
+      "candidate": 0.5925925925925926,
+      "limit": ">= baseline - 0.02 = 0.7578",
+      "passed": false
+    },
+    {
+      "rule": "faithfulness",
+      "baseline": 0.875,
+      "candidate": 0.875,
+      "limit": ">= 0.8",
+      "passed": true
+    },
+    {
+      "rule": "latency_p95_s",
+      "baseline": 5.7238635278001295,
+      "candidate": 3.430598932999782,
+      "limit": "<= 10.0",
+      "passed": true
+    },
+    {
+      "rule": "abstention_correct",
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "limit": ">= baseline - 0.0",
+      "passed": true
+    }
+  ],
+  "candidate_info": {
+    "release": "release-bad",
+    "collection": "rahbar-bad",
+    "embed_model": "local-hash-v1",
+    "embed_version": "local-hash-v1",
+    "index_generation": "20261128T162755Z",
+    "llm_model": "google/gemini-3.1-flash-lite",
+    "prompt_version": "p1"
+  }
+}
