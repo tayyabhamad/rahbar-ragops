@@ -1,7 +1,9 @@
 """The semantic cache on Redis (section 3.3, ADR 0003).
 
 An entry is the question's vector plus the serialised AskResponse, stored under
-`rahbar:cache:<index_generation>:<uuid>` with a TTL. A lookup scans the current
+`rahbar:cache:<collection>:<index_generation>:<uuid>` with a TTL. The collection is in the
+key because the live and the candidate api share one Redis but read different collections
+(A3, F3); an answer from one release must never be served by the other. A lookup scans the current
 generation's keys and returns the entry whose vector has the highest cosine
 similarity to the new question, if that similarity is at or above CACHE_THRESHOLD.
 
@@ -47,6 +49,7 @@ class SemanticCache:
     def __init__(self, settings: Settings, client: Any | None = None) -> None:
         self.threshold = settings.cache_threshold
         self.ttl = settings.cache_ttl_seconds
+        self.prefix = f"{PREFIX}:{settings.collection}"
         if client is None:
             import redis
 
@@ -67,7 +70,7 @@ class SemanticCache:
     def lookup(self, vector: list[float], generation: str) -> tuple[dict[str, Any], float] | None:
         """The best entry at or above the threshold, with its similarity, else None."""
         try:
-            keys = self._keys(f"{PREFIX}:{generation}:*")
+            keys = self._keys(f"{self.prefix}:{generation}:*")
             if not keys:
                 metrics.CACHE_LOOKUPS.labels(result="miss").inc()
                 return None
@@ -91,7 +94,7 @@ class SemanticCache:
 
     def store(self, question: str, vector: list[float], response: dict[str, Any],
               generation: str) -> bool:
-        key = f"{PREFIX}:{generation}:{uuid.uuid4().hex}"
+        key = f"{self.prefix}:{generation}:{uuid.uuid4().hex}"
         payload = json.dumps({"question": question, "vector": vector, "response": response})
         try:
             self.client.set(key, payload, ex=self.ttl)
@@ -102,10 +105,10 @@ class SemanticCache:
             return False
 
     def invalidate_other(self, generation: str) -> int:
-        """Delete every entry that belongs to a different index generation."""
+        """Delete this collection's entries that belong to a different index generation."""
         try:
-            stale = [k for k in self._keys(f"{PREFIX}:*")
-                     if k.split(":")[2] != generation]
+            stale = [k for k in self._keys(f"{self.prefix}:*")
+                     if k.split(":")[3] != generation]
             for start in range(0, len(stale), 500):
                 self.client.delete(*stale[start:start + 500])
             if stale:

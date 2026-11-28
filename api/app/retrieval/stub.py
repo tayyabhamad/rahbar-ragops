@@ -10,6 +10,7 @@ from typing import Any
 
 from ..embedding_local import local_hash_embed_one
 from ..schemas import Passage
+from .base import RetrievalResult
 
 _PASSAGES = [
     Passage(
@@ -57,6 +58,17 @@ class StubRetriever:
         vector: list[float] | None = None,
     ) -> list[Passage]:
         return [p.model_copy() for p in _PASSAGES[:k]]
+
+    def retrieve_detailed(
+        self,
+        question: str,
+        k: int,
+        *,
+        include_superseded: bool = False,
+        vector: list[float] | None = None,
+    ) -> RetrievalResult:
+        passages = self.retrieve(question, k, include_superseded=include_superseded)
+        return RetrievalResult(passages, [p.chunk_id for p in passages], {})
 
     def collection_info(self) -> dict[str, Any]:
         return {"count": len(_PASSAGES), "metadata": {"embed_model": "stub", "dimension": 0}}

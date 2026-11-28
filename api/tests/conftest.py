@@ -7,6 +7,7 @@ from typing import Any
 import pytest
 
 from app.config import Settings
+from app.retrieval.base import RetrievalResult
 from app.schemas import Answer, Citation, Passage
 
 
@@ -42,6 +43,13 @@ class FakeRetriever:
         self.calls.append({"question": question, "k": k, "include_superseded": include_superseded,
                            "vector": vector})
         return [p.model_copy() for p in self.passages[:k]]
+
+    def retrieve_detailed(self, question: str, k: int, *, include_superseded: bool = False,
+                          vector: list[float] | None = None) -> RetrievalResult:
+        passages = self.retrieve(question, k, include_superseded=include_superseded,
+                                 vector=vector)
+        return RetrievalResult(passages, [p.chunk_id for p in passages],
+                               {} if include_superseded else {"status": "active"})
 
     def collection_info(self) -> dict[str, Any]:
         return {"count": len(self.passages),

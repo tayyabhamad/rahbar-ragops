@@ -57,6 +57,14 @@ class Settings:
 
     log_level: str = "INFO"
 
+    # A3: which release this pod serves (its ConfigMap), named in every trace record.
+    release: str = "dev"
+    embed_version: str = ""          # e.g. bge-m3@openrouter-2026-11
+    prompt_version: str = "p1"
+    llm_seed: int = 42
+    traces_dir: str = ""             # empty: traces go to stdout only
+    pod_name: str = "local"
+
     @property
     def cache_enabled(self) -> bool:
         return bool(self.redis_host)
@@ -87,4 +95,10 @@ def get_settings() -> Settings:
         hosted_base_url=os.environ.get("HOSTED_BASE_URL", ""),
         llm_api_key=os.environ.get("LLM_API_KEY", ""),
         log_level=os.environ.get("LOG_LEVEL", "INFO"),
+        release=os.environ.get("RELEASE", "dev"),
+        embed_version=os.environ.get("EMBED_VERSION", "") or os.environ.get("EMBED_MODEL", ""),
+        prompt_version=os.environ.get("PROMPT_VERSION", "p1"),
+        llm_seed=_int("LLM_SEED", 42),
+        traces_dir=os.environ.get("TRACES_DIR", ""),
+        pod_name=os.environ.get("HOSTNAME", "local"),
     )

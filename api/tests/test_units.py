@@ -114,3 +114,18 @@ def test_parse_answer_accepts_fenced_json_and_rejects_prose() -> None:
     with pytest.raises(AnswerParseError, match="confidence"):
         parse_answer('{"reasoning": "r", "answer": "x", "citations": [], '
                      '"answered_from_context": true, "confidence": "certain"}')
+
+
+def test_cache_keys_are_namespaced_by_collection() -> None:
+    redis = FakeRedis()
+    v1 = SemanticCache(settings_with(collection="rahbar-v1"), client=redis)
+    v2 = SemanticCache(settings_with(collection="rahbar-v2"), client=redis)
+    v1.store("q", [1.0, 0.0], {"answer": "a"}, "gen-1")
+    v2.store("q", [1.0, 0.0], {"answer": "b"}, "gen-9")
+
+    assert all(k.startswith(("rahbar:cache:rahbar-v1:gen-1:", "rahbar:cache:rahbar-v2:gen-9:"))
+               for k in redis.data)
+    hit = v1.lookup([1.0, 0.0], "gen-1")
+    assert hit is not None and hit[0] == {"answer": "a"}
+    assert v1.invalidate_other("gen-2") == 1          # v1's old generation only
+    assert len(redis.data) == 1 and v2.lookup([1.0, 0.0], "gen-9") is not None

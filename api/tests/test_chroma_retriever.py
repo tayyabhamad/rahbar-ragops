@@ -11,13 +11,16 @@ from app.retrieval.chroma import ChromaRetriever
 CHUNKS = [
     {"id": "h26-0001", "text": "1.21 Attendance: 80% of lectures is required.",
      "meta": {"source": "handbook-2026.pdf", "section": "1.21 Attendance", "page": 4,
-              "doc_version": "2026-06", "superseded": False}, "dist": 0.30},
+              "doc_version": "2026-06", "superseded": False, "doc_id": "academic-rules",
+              "status": "active", "page_end": 5}, "dist": 0.30},
     {"id": "r23-0001", "text": "4.2 Attendance: 75% of lectures is required.",
      "meta": {"source": "rules-2023.pdf", "section": "4.2 Attendance", "page": 9,
-              "doc_version": "2023-08", "superseded": True}, "dist": 0.28},
+              "doc_version": "2023-08", "superseded": True, "doc_id": "academic-rules",
+              "status": "archived", "page_end": 9}, "dist": 0.28},
     {"id": "h26-0040", "text": "5.4 Academic warning below CGPA 2.00.",
      "meta": {"source": "handbook-2026.pdf", "section": "5.4 Academic Warning", "page": 12,
-              "doc_version": "2026-06", "superseded": False}, "dist": 0.55},
+              "doc_version": "2026-06", "superseded": False, "doc_id": "academic-rules",
+              "status": "active", "page_end": 12}, "dist": 0.55},
 ]
 
 
@@ -34,8 +37,8 @@ class FakeCollection:
         self.queries.append(kwargs)
         rows = CHUNKS
         where = kwargs.get("where") or {}
-        if "superseded" in where:
-            rows = [c for c in rows if c["meta"]["superseded"] == where["superseded"]]
+        for key, value in where.items():
+            rows = [c for c in rows if c["meta"][key] == value]
         contains = (kwargs.get("where_document") or {}).get("$contains")
         if contains:
             rows = [c for c in rows if contains in c["text"]]
@@ -96,3 +99,23 @@ def test_constructing_the_retriever_never_contacts_chroma() -> None:
     r = ChromaRetriever(settings_with(chroma_host="127.0.0.1", chroma_port=1))
     result = check_readiness(settings_with(), r, None)
     assert not result.ready and result.failed == "chroma"
+
+
+def test_retrieve_detailed_reports_status_filter_and_semantic_order() -> None:
+    result = _retriever().retrieve_detailed("What does clause 5.4 say?", 2)
+    assert result.filters == {"status": "active", "exact_terms": ["5.4"]}
+    assert _retriever().retrieve_detailed("attendance", 2).filters == {"status": "active"}
+    assert result.semantic_ids == ["h26-0001", "h26-0040"]
+    assert [p.chunk_id for p in result.passages] == ["h26-0040", "h26-0001"]
+
+
+def test_older_version_request_lifts_filter() -> None:
+    result = _retriever().retrieve_detailed("attendance", 5, include_superseded=True)
+    assert result.filters == {}
+    assert "r23-0001" in result.semantic_ids
+
+
+def test_passage_carries_doc_id_version_page_end() -> None:
+    first = _retriever().retrieve("attendance requirement", 5)[0]
+    assert (first.doc_id, first.doc_version, first.page, first.page_end) == (
+        "academic-rules", "2026-06", 4, 5)

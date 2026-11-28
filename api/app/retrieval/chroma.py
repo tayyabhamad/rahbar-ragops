@@ -2,8 +2,9 @@
 
 Three things happen here beyond a plain vector query:
 
-* **Metadata filter.** `where={"superseded": False}` unless the caller asks for an
-  older version. This is what fixes failure mode E; a prompt cannot.
+* **Metadata filter.** `where={"status": "active"}` unless the caller asks for an
+  older version. Archived (superseded) versions stay in the collection, excluded by
+  metadata, so a rollback is a metadata flip (A3, A2 item). A prompt cannot do this.
 * **Hybrid exact-term pass.** Embeddings blur "1.21" and "CS2001". When the question
   carries an exact term, a second query restricted with `where_document={"$contains":
   term}` runs and its hits are merged in front of the semantic hits.
@@ -21,6 +22,7 @@ from ..config import Settings
 from ..embedding import Embedder
 from ..schemas import Passage
 from ..services.guards import exact_terms
+from .base import RetrievalResult
 
 log = logging.getLogger("rahbar.retrieval")
 
@@ -114,6 +116,9 @@ class ChromaRetriever:
                 section=str(meta.get("section", "")),
                 page=int(meta["page"]) if meta.get("page") is not None else None,
                 score=round(1.0 - float(dist), 6),   # cosine distance -> similarity
+                doc_id=str(meta.get("doc_id", "")),
+                doc_version=str(meta.get("doc_version", "")),
+                page_end=int(meta["page_end"]) if meta.get("page_end") is not None else None,
             ))
         return passages
 
@@ -125,18 +130,30 @@ class ChromaRetriever:
         include_superseded: bool = False,
         vector: list[float] | None = None,
     ) -> list[Passage]:
+        return self.retrieve_detailed(question, k, include_superseded=include_superseded,
+                                      vector=vector).passages
+
+    def retrieve_detailed(
+        self,
+        question: str,
+        k: int,
+        *,
+        include_superseded: bool = False,
+        vector: list[float] | None = None,
+    ) -> RetrievalResult:
         vector = vector or self.embed_question(question)
         filter_on = self.settings.superseded_filter and not include_superseded
-        where = {"superseded": False} if filter_on else None
-        semantic = self._query(vector, k, where)
+        where: dict[str, Any] = {"status": "active"} if filter_on else {}
+        semantic = self._query(vector, k, where or None)
+        semantic_ids = [p.chunk_id for p in semantic]
 
         terms = exact_terms(question)
         if not terms:
-            return semantic
+            return RetrievalResult(semantic, semantic_ids, where)
         exact: list[Passage] = []
         for term in terms[:2]:
             try:
-                exact.extend(self._query(vector, k, where, {"$contains": term}))
+                exact.extend(self._query(vector, k, where or None, {"$contains": term}))
             except Exception as exc:  # an exact pass must never break the semantic one
                 log.warning("exact-term query failed", extra={"term": term, "error": str(exc)})
         merged: list[Passage] = []
@@ -148,4 +165,5 @@ class ChromaRetriever:
             merged.append(passage)
         log.info("hybrid retrieval", extra={"terms": terms[:2], "exact_hits": len(exact),
                                             "semantic_hits": len(semantic)})
-        return merged[:k]
+        return RetrievalResult(merged[:k], semantic_ids,
+                               {**where, "exact_terms": terms[:2]})
