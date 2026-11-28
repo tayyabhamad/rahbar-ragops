@@ -95,7 +95,10 @@ def test_chunks_carry_section_page_version_and_never_cross_sections() -> None:
     for c in pieces:
         assert c.doc_version == "2026" and c.superseded is False and c.page == 1
         assert c.text.startswith(c.section)
-        assert set(c.metadata()) == {"source", "section", "page", "doc_version", "superseded"}
+        assert set(c.metadata()) == {"source", "title", "section", "page", "page_end", "doc_id",
+                                     "doc_version", "status", "superseded", "content_sha256",
+                                     "ingest_run"}
+        assert c.metadata()["status"] == "active" and c.page_end >= c.page
     attendance = [c for c in pieces if c.section == "1. Attendance"]
     assert all("Repeating" not in c.text for c in attendance)
 
@@ -119,6 +122,26 @@ def test_chunk_ids_are_stable_and_unique() -> None:
     b = chunk(doc, 200, 30)
     assert [c.id for c in a] == [c.id for c in b]
     assert len({c.id for c in a}) == len(a)
+
+
+def test_chunk_ids_carry_doc_id_and_version() -> None:
+    doc = Document(source="rules.md", doc_version="2026-06", superseded=False, doc_id="rules",
+                   title="Rules", pages=[Page(source="rules.md", page=1,
+                                              text="# Attendance\n\nAttend every class.")])
+    pieces = chunk(doc, 100, 10)
+    assert pieces[0].id == "rules@2026-06#0000"
+    assert pieces[0].doc_id == "rules" and pieces[0].title == "Rules"
+    assert len(pieces[0].content_sha256) == 64
+
+
+def test_chunk_page_end_covers_last_page() -> None:
+    para = " ".join(f"Clause {i} keeps going across the page." for i in range(6))
+    doc = Document(source="r.md", doc_version="1", superseded=False, doc_id="r", pages=[
+        Page(source="r.md", page=3, text="# Rules\n\n" + para),
+        Page(source="r.md", page=4, text=para)])
+    pieces = chunk(doc, 400, 0)
+    assert len(pieces) == 1
+    assert pieces[0].page == 3 and pieces[0].page_end == 4
 
 
 def test_table_rows_are_never_split() -> None:

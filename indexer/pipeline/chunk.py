@@ -109,12 +109,14 @@ def _hard_split(text: str, size: int) -> list[str]:
     return pieces
 
 
-def _pack(units: list[_Block], size: int, overlap: int) -> list[tuple[str, int]]:
-    """Pack text units into chunks under `size` tokens with `overlap` carried over."""
-    chunks: list[tuple[str, int]] = []
+def _pack(units: list[_Block], size: int, overlap: int) -> list[tuple[str, int, int]]:
+    """Pack text units into chunks under `size` tokens with `overlap` carried over.
+    Returns (text, first_page, last_page) per chunk."""
+    chunks: list[tuple[str, int, int]] = []
     current: list[str] = []
     current_tokens = 0
     current_page = units[0].page if units else 1
+    last_page = current_page
     carry = ""
 
     def flush() -> None:
@@ -123,7 +125,7 @@ def _pack(units: list[_Block], size: int, overlap: int) -> list[tuple[str, int]]
             return
         body = "\n".join(current).strip()
         text = (carry + "\n" + body).strip() if carry else body
-        chunks.append((text, current_page))
+        chunks.append((text, current_page, max(last_page, current_page)))
         carry = tail_tokens(body, overlap) if overlap > 0 else ""
         current, current_tokens = [], 0
 
@@ -133,6 +135,7 @@ def _pack(units: list[_Block], size: int, overlap: int) -> list[tuple[str, int]]
             flush()
             for piece in _hard_split(unit.text, size):
                 current, current_tokens, current_page = [piece], count_tokens(piece), unit.page
+                last_page = unit.page
                 flush()
             continue
         if current and current_tokens + n + count_tokens(carry) > size:
@@ -141,6 +144,7 @@ def _pack(units: list[_Block], size: int, overlap: int) -> list[tuple[str, int]]
             current_page = unit.page
         current.append(unit.text)
         current_tokens += n
+        last_page = unit.page
     flush()
     return chunks
 
@@ -196,25 +200,29 @@ def chunk(doc: Document, size: int, overlap: int) -> list[Chunk]:
 
     # 2. Pack each section on its own, then prefix the heading.
     chunks: list[Chunk] = []
-    stem = re.sub(r"[^a-z0-9]+", "-", doc.source.lower()).strip("-")
+    doc_id = doc.doc_id or re.sub(r"[^a-z0-9]+", "-", doc.source.lower()).strip("-")
     ordinal = 0
     heading_budget = size // 4
     for section, section_blocks in sections:
         prefix_tokens = min(count_tokens(section), heading_budget)
         body_size = max(size - prefix_tokens - 1, size // 2)
         units = _units_for_section(section_blocks, body_size)
-        for text, first_page in _pack(units, body_size, overlap):
+        for text, first_page, last_page in _pack(units, body_size, overlap):
             if not text.strip():
                 continue
             body = text if text.startswith(section) else f"{section}\n{text}"
             chunks.append(Chunk(
-                id=f"{stem}-{ordinal:04d}",
+                id=f"{doc_id}@{doc.doc_version}#{ordinal:04d}",
                 text=body,
                 source=doc.source,
                 section=section,
                 page=first_page,
                 doc_version=doc.doc_version,
                 superseded=doc.superseded,
+                doc_id=doc_id,
+                title=doc.title,
+                page_end=last_page,
+                status="archived" if doc.superseded else "active",
             ))
             ordinal += 1
     return chunks
