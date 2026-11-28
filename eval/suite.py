@@ -175,7 +175,11 @@ def e2e_level(client: RagClient, golden: list[dict], judge: Judge | None
         row: dict[str, Any] = {"answered": answered, "answer": body.get("answer"),
                                "citations": body.get("citations"), "latency_s": seconds,
                                "trace_id": body.get("trace_id"),
-                               "contexts": [c.get("chunk_id") for c in body.get("contexts") or []]}
+                               # the passages the model saw, for hand labelling (label.py)
+                               "contexts": [{"chunk_id": c.get("chunk_id"),
+                                             "source": c.get("source"), "page": c.get("page"),
+                                             "text": c.get("text", "")}
+                                            for c in body.get("contexts") or []]}
         if q["type"] == "unanswerable":
             abstain_ok.append(0.0 if answered else 1.0)
         else:

@@ -1,0 +1,14 @@
+# Release gate thresholds (C2). On the cluster the same keys live in the ConfigMap
+# `gate-thresholds` (k8s/04-gate-thresholds.yaml), mounted at /config/gate.yaml; editing the
+# ConfigMap changes the gate's outcome without rebuilding any image.
+#
+# recall@5 may not drop by more than 2 points against the baseline (the brief's example).
+max_recall5_drop: 0.02
+# Placeholder until the baseline runs exist: set from the measured baseline faithfulness
+# with a margin for the judge's run-to-run variation (justification in eval/results/RUNLOG.md).
+min_faithfulness: 0.80
+# Placeholder until the baseline runs exist: set from the measured baseline p95 with
+# headroom for the hosted model's latency jitter.
+max_p95_latency_s: 20.0
+# Abstention correctness on the unanswerable questions may not go below the baseline.
+max_abstention_drop: 0.0
