@@ -1,0 +1,455 @@
+{
+  "threshold": 0.554,
+  "link": 0.6,
+  "n": 40,
+  "share_covered": 0.775,
+  "n_golden": 33,
+  "per_query": [
+    {
+      "id": "l01",
+      "query": "how much attendance do i need to sit the final exam",
+      "domain": "in",
+      "best_golden_id": "g01",
+      "best_golden_question": "What attendance is required in lectures and labs, and how much absence can be condoned?",
+      "score": 0.6685,
+      "covered": true
+    },
+    {
+      "id": "l02",
+      "query": "can the hod excuse some of my absences if i was sick",
+      "domain": "in",
+      "best_golden_id": "g01",
+      "best_golden_question": "What attendance is required in lectures and labs, and how much absence can be condoned?",
+      "score": 0.6252,
+      "covered": true
+    },
+    {
+      "id": "l03",
+      "query": "what cgpa do i need so i dont get a warning",
+      "domain": "in",
+      "best_golden_id": "g02",
+      "best_golden_question": "What minimum CGPA does an undergraduate need to avoid academic warning?",
+      "score": 0.7655,
+      "covered": true
+    },
+    {
+      "id": "l04",
+      "query": "i have been below 2.0 for two semesters, what happens next semester",
+      "domain": "in",
+      "best_golden_id": "g21",
+      "best_golden_question": "If my overall grade average stays too low term after term, at what point does the university end my enrolment?",
+      "score": 0.6625,
+      "covered": true
+    },
+    {
+      "id": "l05",
+      "query": "points for B+ grade",
+      "domain": "in",
+      "best_golden_id": "g04",
+      "best_golden_question": "How many grade points is a B+ worth in a BS program?",
+      "score": 0.8254,
+      "covered": true
+    },
+    {
+      "id": "l06",
+      "query": "what is the per credit hour fee for bs",
+      "domain": "in",
+      "best_golden_id": "g05",
+      "best_golden_question": "What is the tuition fee per credit hour for BS students?",
+      "score": 0.8502,
+      "covered": true
+    },
+    {
+      "id": "l07",
+      "query": "if I drop out in the second week do i get my fee back",
+      "domain": "in",
+      "best_golden_id": "g23",
+      "best_golden_question": "What do I pay to withdraw from a course after the second week, and do I get the course fee back?",
+      "score": 0.8845,
+      "covered": true
+    },
+    {
+      "id": "l08",
+      "query": "how many years max to complete my degree",
+      "domain": "in",
+      "best_golden_id": "g07",
+      "best_golden_question": "What is the maximum time allowed to complete a bachelor's degree?",
+      "score": 0.826,
+      "covered": true
+    },
+    {
+      "id": "l09",
+      "query": "last day to withdraw a course",
+      "domain": "in",
+      "best_golden_id": "g08",
+      "best_golden_question": "What is the deadline to withdraw from a course?",
+      "score": 0.9035,
+      "covered": true
+    },
+    {
+      "id": "l10",
+      "query": "can i freeze my first semester",
+      "domain": "in",
+      "best_golden_id": "h03",
+      "best_golden_question": "how many semesters can i freeze?",
+      "score": 0.8625,
+      "covered": true
+    },
+    {
+      "id": "l11",
+      "query": "admission fee amount",
+      "domain": "in",
+      "best_golden_id": "g10",
+      "best_golden_question": "How much is the one-time admission fee?",
+      "score": 0.8696,
+      "covered": true
+    },
+    {
+      "id": "l12",
+      "query": "how much to recheck my final paper",
+      "domain": "in",
+      "best_golden_id": "g11",
+      "best_golden_question": "What is the paper rechecking fee per course?",
+      "score": 0.8323,
+      "covered": true
+    },
+    {
+      "id": "l13",
+      "query": "which cities have FAST campuses",
+      "domain": "in",
+      "best_golden_id": "g12",
+      "best_golden_question": "In which cities does FAST-NUCES have campuses?",
+      "score": 0.7939,
+      "covered": true
+    },
+    {
+      "id": "l14",
+      "query": "is smoking banned at the university",
+      "domain": "in",
+      "best_golden_id": "g13",
+      "best_golden_question": "Is smoking allowed on campus?",
+      "score": 0.8846,
+      "covered": true
+    },
+    {
+      "id": "l15",
+      "query": "how long does the summer term run",
+      "domain": "in",
+      "best_golden_id": "g14",
+      "best_golden_question": "How long is the summer semester?",
+      "score": 0.8662,
+      "covered": true
+    },
+    {
+      "id": "l16",
+      "query": "is chatgpt allowed for homework",
+      "domain": "in",
+      "best_golden_id": "g22",
+      "best_golden_question": "Can I use ChatGPT for my assignments, and may I submit what it writes as my own work?",
+      "score": 0.7632,
+      "covered": true
+    },
+    {
+      "id": "l17",
+      "query": "course withdrawal fee after two weeks",
+      "domain": "in",
+      "best_golden_id": "g23",
+      "best_golden_question": "What do I pay to withdraw from a course after the second week, and do I get the course fee back?",
+      "score": 0.9102,
+      "covered": true
+    },
+    {
+      "id": "l18",
+      "query": "how many books can i get from the library at once",
+      "domain": "in",
+      "best_golden_id": "g24",
+      "best_golden_question": "How many library books can an undergraduate borrow at a time, and for how many days?",
+      "score": 0.8037,
+      "covered": true
+    },
+    {
+      "id": "l19",
+      "query": "will i lose my scholarship if my gpa drops",
+      "domain": "in",
+      "best_golden_id": "g25",
+      "best_golden_question": "What happens to a merit scholarship if my semester GPA is 3.1?",
+      "score": 0.678,
+      "covered": true
+    },
+    {
+      "id": "l20",
+      "query": "when was FAST founded",
+      "domain": "in",
+      "best_golden_id": "g15",
+      "best_golden_question": "In which year was the FAST Foundation established?",
+      "score": 0.8753,
+      "covered": true
+    },
+    {
+      "id": "l21",
+      "query": "who gets on the dean's list of honors",
+      "domain": "in",
+      "best_golden_id": "g25",
+      "best_golden_question": "What happens to a merit scholarship if my semester GPA is 3.1?",
+      "score": 0.5347,
+      "covered": false
+    },
+    {
+      "id": "l22",
+      "query": "how do medals for top students work",
+      "domain": "in",
+      "best_golden_id": "g25",
+      "best_golden_question": "What happens to a merit scholarship if my semester GPA is 3.1?",
+      "score": 0.5827,
+      "covered": true
+    },
+    {
+      "id": "l23",
+      "query": "can I retake a final exam I missed",
+      "domain": "in",
+      "best_golden_id": "h08",
+      "best_golden_question": "can i change my degree after an year or so?",
+      "score": 0.6493,
+      "covered": true
+    },
+    {
+      "id": "l24",
+      "query": "rules for replacing one course with another",
+      "domain": "in",
+      "best_golden_id": "h02",
+      "best_golden_question": "If i repeat any course will it take max grade from two? or the one i repeat?",
+      "score": 0.6102,
+      "covered": true
+    },
+    {
+      "id": "l25",
+      "query": "what does an F/A grade mean on my transcript",
+      "domain": "in",
+      "best_golden_id": "g21",
+      "best_golden_question": "If my overall grade average stays too low term after term, at what point does the university end my enrolment?",
+      "score": 0.528,
+      "covered": false
+    },
+    {
+      "id": "l26",
+      "query": "how many credit hours is a theory course",
+      "domain": "in",
+      "best_golden_id": "g05",
+      "best_golden_question": "What is the tuition fee per credit hour for BS students?",
+      "score": 0.6773,
+      "covered": true
+    },
+    {
+      "id": "l27",
+      "query": "how do i book a group study room in the library",
+      "domain": "in",
+      "best_golden_id": "g24",
+      "best_golden_question": "How many library books can an undergraduate borrow at a time, and for how many days?",
+      "score": 0.6458,
+      "covered": true
+    },
+    {
+      "id": "l28",
+      "query": "what is the fine for breaking computer lab rules",
+      "domain": "in",
+      "best_golden_id": "g01",
+      "best_golden_question": "What attendance is required in lectures and labs, and how much absence can be condoned?",
+      "score": 0.6134,
+      "covered": true
+    },
+    {
+      "id": "l29",
+      "query": "what time does the university bus leave for G-11",
+      "domain": "out",
+      "best_golden_id": "g06",
+      "best_golden_question": "If I leave on the 14th day after classes start, what percentage of the tuition fee is refunded?",
+      "score": 0.518,
+      "covered": false
+    },
+    {
+      "id": "l30",
+      "query": "how much is the monthly transport fee for the van service",
+      "domain": "out",
+      "best_golden_id": "g10",
+      "best_golden_question": "How much is the one-time admission fee?",
+      "score": 0.5969,
+      "covered": true
+    },
+    {
+      "id": "l31",
+      "query": "is there a shuttle from the metro station to campus",
+      "domain": "out",
+      "best_golden_id": "g13",
+      "best_golden_question": "Is smoking allowed on campus?",
+      "score": 0.6156,
+      "covered": true
+    },
+    {
+      "id": "l32",
+      "query": "what is on the cafeteria menu today",
+      "domain": "out",
+      "best_golden_id": "g13",
+      "best_golden_question": "Is smoking allowed on campus?",
+      "score": 0.4663,
+      "covered": false
+    },
+    {
+      "id": "l33",
+      "query": "how much does a lunch meal cost in the canteen",
+      "domain": "out",
+      "best_golden_id": "g10",
+      "best_golden_question": "How much is the one-time admission fee?",
+      "score": 0.6263,
+      "covered": true
+    },
+    {
+      "id": "l34",
+      "query": "does the cafe serve vegetarian food",
+      "domain": "out",
+      "best_golden_id": "g13",
+      "best_golden_question": "Is smoking allowed on campus?",
+      "score": 0.4865,
+      "covered": false
+    },
+    {
+      "id": "l35",
+      "query": "what are the gym timings for girls",
+      "domain": "out",
+      "best_golden_id": "g07",
+      "best_golden_question": "What is the maximum time allowed to complete a bachelor's degree?",
+      "score": 0.5082,
+      "covered": false
+    },
+    {
+      "id": "l36",
+      "query": "when are the cricket team trials this semester",
+      "domain": "out",
+      "best_golden_id": "g14",
+      "best_golden_question": "How long is the summer semester?",
+      "score": 0.5487,
+      "covered": false
+    },
+    {
+      "id": "l37",
+      "query": "can I book the basketball court in the evening",
+      "domain": "out",
+      "best_golden_id": "g17",
+      "best_golden_question": "How do I get a student parking permit and what does it cost?",
+      "score": 0.5245,
+      "covered": false
+    },
+    {
+      "id": "l38",
+      "query": "how do i reset my university email password",
+      "domain": "out",
+      "best_golden_id": "g21",
+      "best_golden_question": "If my overall grade average stays too low term after term, at what point does the university end my enrolment?",
+      "score": 0.5667,
+      "covered": true
+    },
+    {
+      "id": "l39",
+      "query": "how do I connect my phone to the campus wifi",
+      "domain": "out",
+      "best_golden_id": "g20",
+      "best_golden_question": "Am I allowed to bring my pet cat onto campus?",
+      "score": 0.5759,
+      "covered": true
+    },
+    {
+      "id": "l40",
+      "query": "who do i contact if the LMS is not loading",
+      "domain": "out",
+      "best_golden_id": "g19",
+      "best_golden_question": "What is the tuition fee per credit hour at LUMS?",
+      "score": 0.5263,
+      "covered": false
+    }
+  ],
+  "uncovered_topics": [
+    {
+      "keywords": [
+        "cafeteria",
+        "menu",
+        "today"
+      ],
+      "queries": [
+        "what is on the cafeteria menu today",
+        "does the cafe serve vegetarian food"
+      ]
+    },
+    {
+      "keywords": [
+        "gets",
+        "dean",
+        "list"
+      ],
+      "queries": [
+        "who gets on the dean's list of honors"
+      ]
+    },
+    {
+      "keywords": [
+        "grade",
+        "mean",
+        "transcript"
+      ],
+      "queries": [
+        "what does an F/A grade mean on my transcript"
+      ]
+    },
+    {
+      "keywords": [
+        "time",
+        "university",
+        "bus"
+      ],
+      "queries": [
+        "what time does the university bus leave for G-11"
+      ]
+    },
+    {
+      "keywords": [
+        "gym",
+        "timings",
+        "girls"
+      ],
+      "queries": [
+        "what are the gym timings for girls"
+      ]
+    },
+    {
+      "keywords": [
+        "cricket",
+        "team",
+        "trials"
+      ],
+      "queries": [
+        "when are the cricket team trials this semester"
+      ]
+    },
+    {
+      "keywords": [
+        "book",
+        "basketball",
+        "court"
+      ],
+      "queries": [
+        "can I book the basketball court in the evening"
+      ]
+    },
+    {
+      "keywords": [
+        "contact",
+        "lms",
+        "loading"
+      ],
+      "queries": [
+        "who do i contact if the LMS is not loading"
+      ]
+    }
+  ],
+  "ts": "20261128T165532Z",
+  "threshold_source": "midpoint of paraphrase and unrelated means in baseline.json",
+  "target": 0.85
+}
